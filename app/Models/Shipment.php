@@ -22,6 +22,96 @@ class Shipment extends Model
     const STATUS_DELAYED          = 'delayed';
     const STATUS_CANCELLED        = 'cancelled';
 
+    /**
+     * Allowed lifecycle status transitions (State Machine).
+     * Core flow: pending (CREATED) -> confirmed (BOOKED) -> picked_up -> in_transit -> delivered.
+     * Terminal states: delivered, cancelled.
+     */
+    public const ALLOWED_TRANSITIONS = [
+        self::STATUS_PENDING => [
+            self::STATUS_CONFIRMED,
+            self::STATUS_PICKED_UP,
+            self::STATUS_IN_TRANSIT,
+            self::STATUS_DELAYED,
+            self::STATUS_CANCELLED,
+        ],
+        self::STATUS_CONFIRMED => [
+            self::STATUS_PICKED_UP,
+            self::STATUS_IN_TRANSIT,
+            self::STATUS_AT_PORT,
+            self::STATUS_DELAYED,
+            self::STATUS_CANCELLED,
+        ],
+        self::STATUS_PICKED_UP => [
+            self::STATUS_IN_TRANSIT,
+            self::STATUS_AT_PORT,
+            self::STATUS_OUT_FOR_DELIVERY,
+            self::STATUS_DELAYED,
+            self::STATUS_CANCELLED,
+        ],
+        self::STATUS_IN_TRANSIT => [
+            self::STATUS_AT_PORT,
+            self::STATUS_OUT_FOR_DELIVERY,
+            self::STATUS_DELIVERED,
+            self::STATUS_DELAYED,
+            self::STATUS_CANCELLED,
+        ],
+        self::STATUS_AT_PORT => [
+            self::STATUS_IN_TRANSIT,
+            self::STATUS_OUT_FOR_DELIVERY,
+            self::STATUS_DELIVERED,
+            self::STATUS_DELAYED,
+            self::STATUS_CANCELLED,
+        ],
+        self::STATUS_OUT_FOR_DELIVERY => [
+            self::STATUS_DELIVERED,
+            self::STATUS_IN_TRANSIT,
+            self::STATUS_DELAYED,
+            self::STATUS_CANCELLED,
+        ],
+        self::STATUS_DELAYED => [
+            self::STATUS_CONFIRMED,
+            self::STATUS_PICKED_UP,
+            self::STATUS_IN_TRANSIT,
+            self::STATUS_AT_PORT,
+            self::STATUS_OUT_FOR_DELIVERY,
+            self::STATUS_DELIVERED,
+            self::STATUS_CANCELLED,
+        ],
+        self::STATUS_DELIVERED => [], // Terminal state
+        self::STATUS_CANCELLED => [], // Terminal state
+    ];
+
+    /**
+     * Determine whether this shipment can transition to the target status.
+     */
+    public function canTransitionTo(string $targetStatus): bool
+    {
+        if ($this->status === $targetStatus) {
+            return true;
+        }
+
+        $allowed = self::ALLOWED_TRANSITIONS[$this->status] ?? [];
+        return in_array($targetStatus, $allowed, true);
+    }
+
+    /**
+     * Get all valid statuses for this shipment (current + allowed next transitions).
+     */
+    public function allowedNextStatuses(): array
+    {
+        $allowed = self::ALLOWED_TRANSITIONS[$this->status] ?? [];
+        return array_values(array_unique(array_merge([$this->status], $allowed)));
+    }
+
+    /**
+     * Check if shipment is in a terminal state (delivered or cancelled).
+     */
+    public function isTerminal(): bool
+    {
+        return in_array($this->status, [self::STATUS_DELIVERED, self::STATUS_CANCELLED], true);
+    }
+
     protected $fillable = [
         'tracking_number',
         'reference_number',
@@ -72,6 +162,11 @@ class Shipment extends Model
     }
 
     public function customer(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }

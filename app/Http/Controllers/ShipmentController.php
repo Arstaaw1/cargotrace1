@@ -75,6 +75,13 @@ class ShipmentController extends Controller
             'notes'              => 'nullable|string',
         ]);
 
+        if (empty($validated['user_id'])) {
+            $defaultCustomer = User::where('role', User::ROLE_CUSTOMER)->first();
+            if ($defaultCustomer) {
+                $validated['user_id'] = $defaultCustomer->id;
+            }
+        }
+
         $shipment = $this->shipmentService->createShipment($validated, $request->user()->id);
 
         return redirect()->route('shipments.show', $shipment->id)

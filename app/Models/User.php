@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -105,7 +106,7 @@ class User extends Authenticatable
         return strtoupper(substr($this->name, 0, 2));
     }
 
-    public function shipments()
+    public function shipments(): HasMany
     {
         return $this->hasMany(Shipment::class, 'user_id');
     }

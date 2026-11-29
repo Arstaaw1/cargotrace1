@@ -119,23 +119,45 @@ class ShipmentService
     public function updateShipment(Shipment $shipment, array $data, ?int $updaterId = null): Shipment
     {
         return DB::transaction(function () use ($shipment, $data, $updaterId) {
+            $shipment = Shipment::lockForUpdate()->findOrFail($shipment->id);
             $oldStatus = $shipment->status;
-            $shipment->update($data);
+            $newStatus = $data['status'] ?? $oldStatus;
 
-            $this->etaService->evaluateDelay($shipment);
-            $shipment->save();
+            // Validate status transition BEFORE updating
+            if ($newStatus !== $oldStatus && !$shipment->canTransitionTo($newStatus)) {
+                $currentLabel = ucwords(str_replace('_', ' ', $oldStatus));
+                $targetLabel  = ucwords(str_replace('_', ' ', $newStatus));
 
-            // If status changed manually and no tracking event added yet, record one
-            if (isset($data['status']) && $data['status'] !== $oldStatus) {
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    'status' => __("Invalid status transition from :from to :to.", [
+                        'from' => $currentLabel,
+                        'to'   => $targetLabel,
+                    ]),
+                ]);
+            }
+
+            // Update non-status fields first; status change is synchronized through TrackingService::addEvent
+            $nonStatusData = $data;
+            unset($nonStatusData['status']);
+            $shipment->update($nonStatusData);
+
+            // If status changed manually, record tracking event which also syncs shipment->status & evaluates delay
+            if ($newStatus !== $oldStatus) {
                 $this->trackingService->addEvent($shipment, [
-                    'status'        => $data['status'],
-                    'title'         => 'Status Changed to ' . ucwords(str_replace('_', ' ', $data['status'])),
+                    'status'        => $newStatus,
+                    'title'         => 'Status Changed to ' . ucwords(str_replace('_', ' ', $newStatus)),
                     'description'   => "Operational status manually updated by operator.",
                     'location_name' => $shipment->current_location_name ?? ($shipment->origin->city ?? 'In Transit Hub'),
+                    'country'       => $shipment->origin->country ?? null,
                     'latitude'      => $shipment->current_lat,
                     'longitude'     => $shipment->current_lng,
                     'event_time'    => now(),
                 ], $updaterId);
+
+                $shipment->refresh();
+            } else {
+                $this->etaService->evaluateDelay($shipment);
+                $shipment->save();
             }
 
             AuditService::log(

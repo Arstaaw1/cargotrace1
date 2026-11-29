@@ -442,73 +442,108 @@
 
     </div>
 
-    {{-- 6. Recent Shipments Table --}}
-    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+    {{-- 6. Recent Shipments Table / Customer Empty State --}}
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 lg:p-6 shadow-xs space-y-4">
         <div class="flex items-center justify-between">
             <div>
                 <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide">{{ __('Recent Registered Cargo Shipments') }}</h3>
                 <p class="text-xs text-slate-500">{{ __('Latest active global shipments across the network') }}</p>
             </div>
-            <a href="{{ route('shipments.index') }}" class="text-xs font-bold text-blue-600 hover:text-blue-800">
+            @if($recentShipments->isNotEmpty())
+            <a href="{{ route('shipments.index') }}" class="text-xs font-bold text-blue-600 hover:text-blue-800 transition">
                 {{ __('View All Shipments →') }}
             </a>
+            @endif
         </div>
 
-        <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs text-slate-600">
-                <thead class="bg-slate-50 text-slate-400 uppercase text-[10px] tracking-wider border-y border-slate-200">
-                    <tr>
-                        <th class="py-3 px-3">{{ __('Tracking #') }}</th>
-                        <th class="py-3 px-3">{{ __('Route (Origin → Dest)') }}</th>
-                        <th class="py-3 px-3">{{ __('Carrier / Mode') }}</th>
-                        <th class="py-3 px-3">{{ __('Status') }}</th>
-                        <th class="py-3 px-3">{{ __('ETA Schedule') }}</th>
-                        <th class="py-3 px-3 text-right">{{ __('Action') }}</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    @forelse($recentShipments as $s)
-                    <tr class="hover:bg-slate-50/80 transition">
-                        <td class="py-3 px-3 font-mono font-bold text-slate-900">
-                            <a href="{{ route('shipments.show', $s->id) }}" class="hover:text-blue-600">
-                                {{ $s->tracking_number }}
-                            </a>
-                            @if($s->is_delayed)
-                                <span class="ml-1 text-[9px] font-bold px-1.5 py-0.2 rounded bg-red-100 text-red-600">{{ __('Delayed') }}</span>
-                            @endif
-                        </td>
-                        <td class="py-3 px-3">
-                            <span class="font-bold text-slate-800">{{ $s->origin->city ?? 'Origin' }}</span>
-                            <span class="text-slate-400 font-normal">&rarr;</span>
-                            <span class="font-bold text-slate-800">{{ $s->destination->city ?? 'Dest' }}</span>
-                        </td>
-                        <td class="py-3 px-3 font-medium text-slate-700">
-                            <div>{{ $s->carrier->name ?? 'Unassigned' }}</div>
-                            <span class="text-[10px] font-bold text-blue-600 uppercase">{{ $s->transport_mode }}</span>
-                        </td>
-                        <td class="py-3 px-3">
-                            <span class="badge badge-{{ $s->status }}">
-                                {{ $s->status_label }}
-                            </span>
-                        </td>
-                        <td class="py-3 px-3 text-slate-600">
-                            {{ $s->estimated_delivery?->format('M d, Y - H:i') ?? 'N/A' }}
-                        </td>
-                        <td class="py-3 px-3 text-right">
-                            <a href="{{ route('shipments.show', $s->id) }}"
-                               class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-lg transition">
-                                {{ __('View') }}
-                            </a>
-                        </td>
-                    </tr>
-                    @empty
-                    <tr>
-                        <td colspan="6" class="py-6 text-center text-slate-400">{{ __('No shipments registered yet.') }}</td>
-                    </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
+        @if($recentShipments->isEmpty())
+            {{-- Professional Logistics Empty State --}}
+            <div class="py-12 px-6 text-center rounded-xl bg-slate-50/70 border border-dashed border-slate-200 my-2">
+                {{-- Logistics Box Illustration / Icon --}}
+                <div class="relative w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+                    <div class="absolute inset-0 rounded-2xl bg-blue-100/60 blur-xs"></div>
+                    <div class="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 text-white flex items-center justify-center shadow-md shadow-blue-500/20 border-2 border-white">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                    </div>
+                    <span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-emerald-500 text-white text-[11px] font-bold flex items-center justify-center border-2 border-white shadow-xs">
+                        ✓
+                    </span>
+                </div>
+
+                <h4 class="text-sm font-extrabold text-slate-900 mb-1.5">
+                    {{ __('Belum Ada Pengiriman') }}
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-500 max-w-lg mx-auto leading-relaxed">
+                    {{ __("You don't have any shipments yet. Your shipment information will appear here once it has been registered.") }}
+                </p>
+
+                @if($user->isCustomer())
+                <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                    <a href="{{ route('tracking.index') }}"
+                       class="btn-primary text-xs font-semibold px-4 py-2 rounded-xl shadow-xs inline-flex items-center space-x-2 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <span>{{ __('Track Cargo') }}</span>
+                    </a>
+                </div>
+                @endif
+            </div>
+        @else
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs text-slate-600">
+                    <thead class="bg-slate-50 text-slate-400 uppercase text-[10px] tracking-wider border-y border-slate-200">
+                        <tr>
+                            <th class="py-3 px-3">{{ __('Tracking #') }}</th>
+                            <th class="py-3 px-3">{{ __('Route (Origin → Dest)') }}</th>
+                            <th class="py-3 px-3">{{ __('Carrier / Mode') }}</th>
+                            <th class="py-3 px-3">{{ __('Status') }}</th>
+                            <th class="py-3 px-3">{{ __('ETA Schedule') }}</th>
+                            <th class="py-3 px-3 text-right">{{ __('Action') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        @foreach($recentShipments as $s)
+                        <tr class="hover:bg-slate-50/80 transition">
+                            <td class="py-3 px-3 font-mono font-bold text-slate-900">
+                                <a href="{{ route('shipments.show', $s->id) }}" class="hover:text-blue-600">
+                                    {{ $s->tracking_number }}
+                                </a>
+                                @if($s->is_delayed)
+                                    <span class="ml-1 text-[9px] font-bold px-1.5 py-0.2 rounded bg-red-100 text-red-600">{{ __('Delayed') }}</span>
+                                @endif
+                            </td>
+                            <td class="py-3 px-3">
+                                <span class="font-bold text-slate-800">{{ $s->origin->city ?? 'Origin' }}</span>
+                                <span class="text-slate-400 font-normal">&rarr;</span>
+                                <span class="font-bold text-slate-800">{{ $s->destination->city ?? 'Dest' }}</span>
+                            </td>
+                            <td class="py-3 px-3 font-medium text-slate-700">
+                                <div>{{ $s->carrier->name ?? 'Unassigned' }}</div>
+                                <span class="text-[10px] font-bold text-blue-600 uppercase">{{ $s->transport_mode }}</span>
+                            </td>
+                            <td class="py-3 px-3">
+                                <span class="badge badge-{{ $s->status }}">
+                                    {{ $s->status_label }}
+                                </span>
+                            </td>
+                            <td class="py-3 px-3 text-slate-600">
+                                {{ $s->estimated_delivery?->format('M d, Y - H:i') ?? 'N/A' }}
+                            </td>
+                            <td class="py-3 px-3 text-right">
+                                <a href="{{ route('shipments.show', $s->id) }}"
+                                   class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-lg transition">
+                                    {{ __('View') }}
+                                </a>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @endif
     </div>
 
 </div>

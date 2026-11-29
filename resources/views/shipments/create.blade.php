@@ -45,13 +45,18 @@
                     <input type="text" name="reference_number" value="{{ old('reference_number') }}" placeholder="e.g. PO-2026-US99" class="form-input text-xs">
                 </div>
                 <div>
-                    <label class="block font-bold text-slate-700 mb-1">Customer Account</label>
-                    <select name="user_id" class="form-input text-xs">
-                        <option value="">Walk-in Customer (Unassigned)</option>
+                    <label class="block font-bold text-slate-700 mb-1">{{ __('Customer Account (Owner)') }} *</label>
+                    <select name="user_id" required class="form-input text-xs">
+                        <option value="">-- {{ __('Select Customer Account') }} --</option>
                         @foreach($customers as $c)
-                            <option value="{{ $c->id }}" {{ old('user_id') == $c->id ? 'selected' : '' }}>{{ $c->name }} ({{ $c->email }})</option>
+                            <option value="{{ $c->id }}" {{ old('user_id') == $c->id ? 'selected' : '' }}>
+                                {{ $c->name }} ({{ $c->email }}) {{ $c->company ? '— ' . $c->company : '' }}
+                            </option>
                         @endforeach
                     </select>
+                    @error('user_id')
+                        <p class="text-red-500 text-[10px] mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
             </div>
 

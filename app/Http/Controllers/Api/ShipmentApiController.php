@@ -68,6 +68,13 @@ class ShipmentApiController extends Controller
             'estimated_delivery' => 'nullable|date',
         ]);
 
+        if (empty($validated['user_id'])) {
+            $defaultCustomer = \App\Models\User::where('role', \App\Models\User::ROLE_CUSTOMER)->first();
+            if ($defaultCustomer) {
+                $validated['user_id'] = $defaultCustomer->id;
+            }
+        }
+
         $shipment = $this->shipmentService->createShipment($validated, $request->user()->id);
 
         return response()->json([

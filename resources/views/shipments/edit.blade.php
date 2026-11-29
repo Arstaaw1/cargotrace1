@@ -36,7 +36,7 @@
             <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide border-b border-slate-100 pb-2 mb-4">
                 1. Routing Hubs & Assigned Carrier
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div>
                     <label class="block font-bold text-slate-700 mb-1">Origin Port / Hub *</label>
                     <select name="origin_id" required class="form-input text-xs">
@@ -68,6 +68,19 @@
                         @endforeach
                     </select>
                 </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">{{ __('Customer Account (Owner)') }} *</label>
+                    <select name="user_id" required class="form-input text-xs">
+                        @foreach($customers as $c)
+                            <option value="{{ $c->id }}" {{ old('user_id', $shipment->user_id) == $c->id ? 'selected' : '' }}>
+                                {{ $c->name }} ({{ $c->email }})
+                            </option>
+                        @endforeach
+                    </select>
+                    @error('user_id')
+                        <p class="text-red-500 text-[10px] mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
             </div>
         </div>
 
@@ -80,9 +93,9 @@
                 <div>
                     <label class="block font-bold text-slate-700 mb-1">Lifecycle Status *</label>
                     <select name="status" required class="form-input text-xs font-bold">
-                        @foreach(['pending', 'confirmed', 'picked_up', 'in_transit', 'at_port', 'out_for_delivery', 'delivered', 'delayed', 'cancelled'] as $st)
+                        @foreach($shipment->allowedNextStatuses() as $st)
                             <option value="{{ $st }}" {{ old('status', $shipment->status) === $st ? 'selected' : '' }}>
-                                {{ ucwords(str_replace('_', ' ', $st)) }}
+                                {{ __(ucwords(str_replace('_', ' ', $st))) }}
                             </option>
                         @endforeach
                     </select>

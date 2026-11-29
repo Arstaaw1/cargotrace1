@@ -287,5 +287,12 @@
     "Posisi Pesawat (Air Cargo)": "Aircraft Position (Air Cargo)",
     "Posisi Kapal": "Vessel Position",
     "Posisi Pesawat": "Aircraft Position",
-    "Pusat Peta": "Center Map"
+    "Pusat Peta": "Center Map",
+    "You don't have any shipments yet. Your shipment information will appear here once it has been registered.": "You don't have any shipments yet. Your shipment information will appear here once it has been registered.",
+    "Kamu belum memiliki pengiriman. Informasi pengirimanmu akan muncul di sini setelah didaftarkan.": "You don't have any shipments yet. Your shipment information will appear here once it has been registered.",
+    "No Shipments Yet": "No Shipments Yet",
+    "Belum Ada Pengiriman": "No Shipments Yet",
+    "Customer Account (Owner)": "Customer Account (Owner)",
+    "Select Customer Account": "Select Customer Account",
+    "Invalid status transition from :from to :to.": "Invalid status transition from :from to :to."
 }

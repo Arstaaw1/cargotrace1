@@ -535,9 +535,9 @@
             <div>
                 <label class="block font-bold text-slate-700 mb-1">Status Transition</label>
                 <select name="status" class="form-input text-xs" required>
-                    @foreach(['pending', 'confirmed', 'picked_up', 'in_transit', 'at_port', 'out_for_delivery', 'delivered', 'delayed', 'cancelled'] as $st)
+                    @foreach($shipment->allowedNextStatuses() as $st)
                         <option value="{{ $st }}" {{ $shipment->status === $st ? 'selected' : '' }}>
-                            {{ ucwords(str_replace('_', ' ', $st)) }}
+                            {{ __(ucwords(str_replace('_', ' ', $st))) }}
                         </option>
                     @endforeach
                 </select>

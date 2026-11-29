@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Shipment;
 use App\Models\TrackingEvent;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class TrackingService
 {
@@ -13,15 +14,32 @@ class TrackingService
     ) {}
 
     /**
-     * Add tracking event and automatically update shipment location & status.
+     * Add tracking event and automatically validate & sync shipment location & status.
      */
     public function addEvent(Shipment $shipment, array $data, ?int $userId = null): TrackingEvent
     {
         return DB::transaction(function () use ($shipment, $data, $userId) {
+            // Lock row to prevent race conditions during concurrent status transitions
+            $shipment = Shipment::lockForUpdate()->findOrFail($shipment->id);
+            $targetStatus = !empty($data['status']) ? $data['status'] : $shipment->status;
+
+            // Validate status transition when changing status
+            if ($targetStatus !== $shipment->status && !$shipment->canTransitionTo($targetStatus)) {
+                $currentLabel = ucwords(str_replace('_', ' ', $shipment->status));
+                $targetLabel  = ucwords(str_replace('_', ' ', $targetStatus));
+
+                throw ValidationException::withMessages([
+                    'status' => __("Invalid status transition from :from to :to.", [
+                        'from' => $currentLabel,
+                        'to'   => $targetLabel,
+                    ]),
+                ]);
+            }
+
             $event = TrackingEvent::create([
                 'shipment_id'   => $shipment->id,
                 'created_by'    => $userId ?? auth()->id(),
-                'status'        => $data['status'] ?? $shipment->status,
+                'status'        => $targetStatus,
                 'title'         => $data['title'],
                 'description'   => $data['description'] ?? null,
                 'location_name' => $data['location_name'],
@@ -31,16 +49,20 @@ class TrackingService
                 'event_time'    => $data['event_time'] ?? now(),
             ]);
 
-            // Update shipment's current coordinate and location
-            $shipment->current_lat = $event->latitude ?? $shipment->current_lat;
-            $shipment->current_lng = $event->longitude ?? $shipment->current_lng;
-            $shipment->current_location_name = $event->location_name;
+            // Ensure shipment's status and latest coordinates match the chronologically latest valid tracking event
+            $latestEvent = $shipment->trackingEvents()
+                ->orderBy('event_time', 'desc')
+                ->orderBy('id', 'desc')
+                ->first();
 
-            // Update status if provided
-            if (!empty($data['status'])) {
-                $shipment->status = $data['status'];
-                if ($data['status'] === Shipment::STATUS_DELIVERED && !$shipment->actual_delivery) {
-                    $shipment->actual_delivery = $event->event_time;
+            if ($latestEvent) {
+                $shipment->status = $latestEvent->status;
+                $shipment->current_location_name = $latestEvent->location_name;
+                $shipment->current_lat = $latestEvent->latitude ?? $shipment->current_lat;
+                $shipment->current_lng = $latestEvent->longitude ?? $shipment->current_lng;
+
+                if ($latestEvent->status === Shipment::STATUS_DELIVERED && !$shipment->actual_delivery) {
+                    $shipment->actual_delivery = $latestEvent->event_time;
                 }
             }
 

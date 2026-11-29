@@ -196,7 +196,21 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="7" class="py-12 text-center text-slate-400">{{ __('No shipments found matching the selected filters.') }}</td>
+                        <td colspan="7" class="py-12 text-center text-slate-400">
+                            @if(auth()->user()->isCustomer() && empty(request()->except(['page'])))
+                                <div class="py-6 max-w-md mx-auto space-y-2">
+                                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-2 border border-blue-100 shadow-xs">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                                        </svg>
+                                    </div>
+                                    <h4 class="font-bold text-slate-800 text-sm">{{ __('Belum Ada Pengiriman') }}</h4>
+                                    <p class="text-xs text-slate-500 leading-relaxed">{{ __("You don't have any shipments yet. Your shipment information will appear here once it has been registered.") }}</p>
+                                </div>
+                            @else
+                                {{ __('No shipments found matching the selected filters.') }}
+                            @endif
+                        </td>
                     </tr>
                     @endforelse
                 </tbody>

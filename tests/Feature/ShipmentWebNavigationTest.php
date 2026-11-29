@@ -59,7 +59,7 @@ class ShipmentWebNavigationTest extends TestCase
         // 2. Create page returns HTML Blade view
         $createResp = $this->actingAs($this->operator)->get('/shipments/create');
         $createResp->assertStatus(200);
-        $createResp->assertSee('Register New Cargo Shipment');
+        $createResp->assertSee('Daftarkan Pengiriman Kargo Baru');
         $this->assertStringContainsString('action="' . route('shipments.store') . '"', $createResp->getContent());
 
         // 3. Store shipment redirects to /shipments/{id} (WEB), NOT /api/shipments/{id}
@@ -97,7 +97,7 @@ class ShipmentWebNavigationTest extends TestCase
         // 5. Edit page returns HTML Blade view
         $editResp = $this->actingAs($this->operator)->get(route('shipments.edit', $createdShipment->id));
         $editResp->assertStatus(200);
-        $editResp->assertSee('Edit Shipment');
+        $editResp->assertSee('Ubah Pengiriman');
 
         // 6. Update shipment redirects to /shipments/{id} (WEB)
         $updateResp = $this->actingAs($this->operator)->put(route('shipments.update', $createdShipment->id), [

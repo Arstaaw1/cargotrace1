@@ -1,20 +1,20 @@
 @extends('layouts.app')
 
-@section('title', 'Notifications')
-@section('page-title', 'In-App Notifications')
+@section('title', __('Notifications'))
+@section('page-title', __('In-App Notifications'))
 
 @section('content')
 <div class="max-w-3xl mx-auto space-y-6">
 
     <div class="flex items-center justify-between">
         <div>
-            <h1 class="text-xl font-bold text-slate-900">Notifications & Alerts</h1>
-            <p class="text-xs text-slate-500">Live operational alerts, transit delay notices, and delivery fulfillment receipts</p>
+            <h1 class="text-xl font-bold text-slate-900">{{ __('Notifications & Alerts') }}</h1>
+            <p class="text-xs text-slate-500">{{ __('Live operational alerts, transit delay notices, and delivery fulfillment receipts') }}</p>
         </div>
         <form method="POST" action="{{ route('notifications.markAllRead') }}">
             @csrf
             <button type="submit" class="text-xs font-bold text-blue-600 hover:text-blue-800 transition">
-                Mark all as read
+                {{ __('Mark all as read') }}
             </button>
         </form>
     </div>
@@ -37,7 +37,7 @@
                     <span>{{ $n->created_at->format('M d, Y - H:i') }} ({{ $n->created_at->diffForHumans() }})</span>
                     @if($n->action_url)
                     <a href="{{ $n->action_url }}" class="font-bold text-blue-600 hover:underline">
-                        Open Associated Record &rarr;
+                        {{ __('Open Associated Record') }} &rarr;
                     </a>
                     @endif
                 </div>
@@ -48,14 +48,14 @@
                 @csrf
                 @method('PATCH')
                 <button type="submit" class="px-3 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-700 text-xs font-bold transition flex-shrink-0">
-                    Read
+                    {{ __('Read') }}
                 </button>
             </form>
             @endif
         </div>
         @empty
         <div class="p-12 text-center text-xs text-slate-400 bg-white rounded-2xl border border-slate-200 shadow-xs">
-            No notifications available.
+            {{ __('No notifications available.') }}
         </div>
         @endforelse
     </div>

@@ -83,23 +83,7 @@ class DatabaseSeeder extends Seeder
         // ══════════════════════════════════════════════════════════════════════════
         // 3. GLOBAL HUBS & SEAPORTS (Accurate Geocoded Coordinates)
         // ══════════════════════════════════════════════════════════════════════════
-        $locationsData = [
-            'JKT' => ['name' => 'Port of Tanjung Priok',          'code' => 'IDTPP', 'city' => 'Jakarta',     'country' => 'Indonesia',     'type' => 'port',    'latitude' => -6.103890, 'longitude' => 106.882778, 'timezone' => 'Asia/Jakarta'],
-            'SUB' => ['name' => 'Port of Tanjung Perak',          'code' => 'IDTPS', 'city' => 'Surabaya',    'country' => 'Indonesia',     'type' => 'port',    'latitude' => -7.198200, 'longitude' => 112.733900, 'timezone' => 'Asia/Jakarta'],
-            'SIN' => ['name' => 'Port of Singapore',              'code' => 'SGSIN', 'city' => 'Singapore',   'country' => 'Singapore',     'type' => 'port',    'latitude' => 1.264400,  'longitude' => 103.840000, 'timezone' => 'Asia/Singapore'],
-            'TYO' => ['name' => 'Port of Tokyo',                  'code' => 'JPTYO', 'city' => 'Tokyo',       'country' => 'Japan',         'type' => 'port',    'latitude' => 35.619000, 'longitude' => 139.796000, 'timezone' => 'Asia/Tokyo'],
-            'SHA' => ['name' => 'Port of Shanghai',               'code' => 'CNSHA', 'city' => 'Shanghai',    'country' => 'China',         'type' => 'port',    'latitude' => 31.230400, 'longitude' => 121.473700, 'timezone' => 'Asia/Shanghai'],
-            'RTM' => ['name' => 'Port of Rotterdam',              'code' => 'NLRTM', 'city' => 'Rotterdam',   'country' => 'Netherlands',   'type' => 'port',    'latitude' => 51.905445, 'longitude' => 4.466637,   'timezone' => 'Europe/Amsterdam'],
-            'NYC' => ['name' => 'Port of New York and New Jersey', 'code' => 'USNYC', 'city' => 'New York',    'country' => 'United States', 'type' => 'port',    'latitude' => 40.684000, 'longitude' => -74.040000, 'timezone' => 'America/New_York'],
-            'LAX' => ['name' => 'Port of Los Angeles',            'code' => 'USLAX', 'city' => 'Los Angeles',  'country' => 'United States', 'type' => 'port',    'latitude' => 33.743000, 'longitude' => -118.267000,'timezone' => 'America/Los_Angeles'],
-            'DXB' => ['name' => 'Port of Jebel Ali (Dubai)',      'code' => 'AEDXB', 'city' => 'Dubai',        'country' => 'United Arab Emirates', 'type' => 'port', 'latitude' => 25.011300, 'longitude' => 55.061700, 'timezone' => 'Asia/Dubai'],
-            'HAM' => ['name' => 'Port of Hamburg',                'code' => 'DEHAM', 'city' => 'Hamburg',      'country' => 'Germany',       'type' => 'port',    'latitude' => 53.532300, 'longitude' => 9.967800,   'timezone' => 'Europe/Berlin'],
-            'HKG' => ['name' => 'Port of Hong Kong',              'code' => 'HKHKG', 'city' => 'Hong Kong',    'country' => 'Hong Kong',     'type' => 'port',    'latitude' => 22.352600, 'longitude' => 114.112700, 'timezone' => 'Asia/Hong_Kong'],
-            'PKG' => ['name' => 'Port Klang',                     'code' => 'MYPKG', 'city' => 'Port Klang',   'country' => 'Malaysia',      'type' => 'port',    'latitude' => 2.999900,  'longitude' => 101.392400, 'timezone' => 'Asia/Kuala_Lumpur'],
-            'SYD' => ['name' => 'Port Botany (Sydney)',           'code' => 'AUSYD', 'city' => 'Sydney',       'country' => 'Australia',     'type' => 'port',    'latitude' => -33.971200,'longitude' => 151.217300, 'timezone' => 'Australia/Sydney'],
-            'CGK' => ['name' => 'Soekarno-Hatta Int Airport',     'code' => 'CGK',   'city' => 'Tangerang',    'country' => 'Indonesia',     'type' => 'airport', 'latitude' => -6.127500, 'longitude' => 106.653700, 'timezone' => 'Asia/Jakarta'],
-            'SIN_AIR' => ['name' => 'Singapore Changi Cargo Hub', 'code' => 'SIN',   'city' => 'Singapore',    'country' => 'Singapore',     'type' => 'airport', 'latitude' => 1.364400,  'longitude' => 103.991500, 'timezone' => 'Asia/Singapore'],
-        ];
+        $locationsData = GlobalLocationsSeeder::getLocationsData();
 
         $locations = [];
         foreach ($locationsData as $key => $loc) {

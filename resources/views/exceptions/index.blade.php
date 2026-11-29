@@ -55,7 +55,7 @@
                         <td class="py-3.5 px-4 max-w-xs">
                             <p class="truncate text-slate-700 font-medium">{{ $ex->description }}</p>
                             @if($ex->resolution_notes)
-                                <p class="text-[10px] text-emerald-600 truncate mt-0.5">Resolution: {{ $ex->resolution_notes }}</p>
+                                <p class="text-[10px] text-emerald-600 truncate mt-0.5">{{ __('Resolution') }}: {{ $ex->resolution_notes }}</p>
                             @endif
                         </td>
                         <td class="py-3.5 px-4">
@@ -75,18 +75,18 @@
                                 <input type="hidden" name="status" value="resolved">
                                 <input type="hidden" name="resolution_notes" value="Verified and resolved by logistics operator.">
                                 <button type="submit" class="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg text-xs font-bold transition">
-                                    Resolve
+                                    {{ __('Resolve') }}
                                 </button>
                             </form>
                             @else
-                            <span class="text-[11px] text-slate-400 italic">Resolved</span>
+                            <span class="text-[11px] text-slate-400 italic">{{ __('Resolved') }}</span>
                             @endif
                         </td>
                         @endif
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="7" class="py-10 text-center text-slate-400">No operational exceptions recorded.</td>
+                        <td colspan="7" class="py-10 text-center text-slate-400">{{ __('No operational exceptions recorded.') }}</td>
                     </tr>
                     @endforelse
                 </tbody>
@@ -104,49 +104,49 @@
 <div id="newExceptionModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h3 class="text-sm font-bold text-slate-900 uppercase">Report Operational Exception</h3>
+            <h3 class="text-sm font-bold text-slate-900 uppercase">{{ __('Report Operational Exception') }}</h3>
             <button onclick="document.getElementById('newExceptionModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
         </div>
 
         <form method="POST" action="{{ route('exceptions.store') }}" class="space-y-3.5 text-xs">
             @csrf
             <div>
-                <label class="block font-bold text-slate-700 mb-1">Affected Shipment *</label>
+                <label class="block font-bold text-slate-700 mb-1">{{ __('Affected Shipment') }} *</label>
                 <select name="shipment_id" required class="form-input text-xs">
-                    <option value="">Select Shipment...</option>
+                    <option value="">{{ __('Select Shipment...') }}</option>
                     @foreach($openShipments as $os)
                         <option value="{{ $os->id }}">{{ $os->tracking_number }} ({{ $os->origin->city }} &rarr; {{ $os->destination->city }})</option>
                     @endforeach
                 </select>
             </div>
             <div>
-                <label class="block font-bold text-slate-700 mb-1">Incident Category *</label>
+                <label class="block font-bold text-slate-700 mb-1">{{ __('Incident Category') }} *</label>
                 <select name="type" required class="form-input text-xs">
-                    <option value="customs_hold">Customs Hold</option>
-                    <option value="weather_delay">Weather Delay (Storm / Fog)</option>
-                    <option value="port_congestion">Port Congestion</option>
-                    <option value="documentation_issue">Documentation Issue</option>
-                    <option value="damaged">Cargo Damaged</option>
-                    <option value="misrouted">Misrouted Shipment</option>
-                    <option value="delayed">General Transit Delay</option>
-                    <option value="other">Other Incident</option>
+                    <option value="customs_hold">{{ __('Customs Hold') }}</option>
+                    <option value="weather_delay">{{ __('Weather Delay (Storm / Fog)') }}</option>
+                    <option value="port_congestion">{{ __('Port Congestion') }}</option>
+                    <option value="documentation_issue">{{ __('Documentation Issue') }}</option>
+                    <option value="damaged">{{ __('Cargo Damaged') }}</option>
+                    <option value="misrouted">{{ __('Misrouted Shipment') }}</option>
+                    <option value="delayed">{{ __('General Transit Delay') }}</option>
+                    <option value="other">{{ __('Other Incident') }}</option>
                 </select>
             </div>
             <div>
-                <label class="block font-bold text-slate-700 mb-1">Severity *</label>
+                <label class="block font-bold text-slate-700 mb-1">{{ __('Severity') }} *</label>
                 <select name="severity" required class="form-input text-xs">
-                    <option value="low">Low - Minor delay (&lt;12h)</option>
-                    <option value="medium" selected>Medium - Significant delay (12-48h)</option>
-                    <option value="high">High - Critical hold or damage (&gt;48h)</option>
+                    <option value="low">{{ __('Low - Minor delay (<12h)') }}</option>
+                    <option value="medium" selected>{{ __('Medium - Significant delay (12-48h)') }}</option>
+                    <option value="high">{{ __('High - Critical hold or damage (>48h)') }}</option>
                 </select>
             </div>
             <div>
-                <label class="block font-bold text-slate-700 mb-1">Incident Description *</label>
-                <textarea name="description" rows="3" required placeholder="Describe the incident details and impact..." class="form-input text-xs"></textarea>
+                <label class="block font-bold text-slate-700 mb-1">{{ __('Incident Description') }} *</label>
+                <textarea name="description" rows="3" required placeholder="{{ __('Describe the incident details and impact...') }}" class="form-input text-xs"></textarea>
             </div>
             <div class="flex items-center justify-end space-x-2 pt-2 border-t border-slate-100">
-                <button type="button" onclick="document.getElementById('newExceptionModal').classList.add('hidden')" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold">Cancel</button>
-                <button type="submit" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold transition">Submit Report</button>
+                <button type="button" onclick="document.getElementById('newExceptionModal').classList.add('hidden')" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold">{{ __('Cancel') }}</button>
+                <button type="submit" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold transition">{{ __('Submit Report') }}</button>
             </div>
         </form>
     </div>

@@ -82,10 +82,14 @@
                     <label class="block text-[11px] font-bold text-slate-600 mb-1">{{ __('Origin Hub / Port') }}</label>
                     <select name="origin_id" class="form-input text-xs">
                         <option value="">{{ __('All Origins') }}</option>
-                        @foreach($locations as $loc)
-                            <option value="{{ $loc->id }}" {{ ($filters['origin_id'] ?? '') == $loc->id ? 'selected' : '' }}>
-                                {{ $loc->city }} ({{ $loc->country }}) - {{ $loc->name }}
-                            </option>
+                        @foreach($locations->groupBy('country') as $country => $locs)
+                            <optgroup label="🌍 {{ $country }}">
+                                @foreach($locs as $loc)
+                                    <option value="{{ $loc->id }}" {{ ($filters['origin_id'] ?? '') == $loc->id ? 'selected' : '' }}>
+                                        {{ $loc->type === 'airport' ? '✈️ ' : ($loc->type === 'port' ? '⚓ ' : '') }}{{ $loc->city }} ({{ $loc->country }}) - {{ $loc->name }}
+                                    </option>
+                                @endforeach
+                            </optgroup>
                         @endforeach
                     </select>
                 </div>
@@ -95,10 +99,14 @@
                     <label class="block text-[11px] font-bold text-slate-600 mb-1">{{ __('Destination Hub / Port') }}</label>
                     <select name="destination_id" class="form-input text-xs">
                         <option value="">{{ __('All Destinations') }}</option>
-                        @foreach($locations as $loc)
-                            <option value="{{ $loc->id }}" {{ ($filters['destination_id'] ?? '') == $loc->id ? 'selected' : '' }}>
-                                {{ $loc->city }} ({{ $loc->country }}) - {{ $loc->name }}
-                            </option>
+                        @foreach($locations->groupBy('country') as $country => $locs)
+                            <optgroup label="🌍 {{ $country }}">
+                                @foreach($locs as $loc)
+                                    <option value="{{ $loc->id }}" {{ ($filters['destination_id'] ?? '') == $loc->id ? 'selected' : '' }}>
+                                        {{ $loc->type === 'airport' ? '✈️ ' : ($loc->type === 'port' ? '⚓ ' : '') }}{{ $loc->city }} ({{ $loc->country }}) - {{ $loc->name }}
+                                    </option>
+                                @endforeach
+                            </optgroup>
                         @endforeach
                     </select>
                 </div>

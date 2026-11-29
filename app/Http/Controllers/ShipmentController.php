@@ -29,7 +29,7 @@ class ShipmentController extends Controller
         $shipments = $this->shipmentService->getFilteredShipments($filters, $request->user(), 10);
 
         $carriers = Carrier::where('is_active', true)->orderBy('name')->get();
-        $locations = Location::orderBy('city')->get();
+        $locations = Location::orderBy('country')->orderBy('city')->get();
 
         return view('shipments.index', compact('shipments', 'carriers', 'locations', 'filters'));
     }
@@ -39,7 +39,7 @@ class ShipmentController extends Controller
         $this->authorize('create', Shipment::class);
 
         $carriers = Carrier::where('is_active', true)->orderBy('name')->get();
-        $locations = Location::orderBy('city')->get();
+        $locations = Location::orderBy('country')->orderBy('city')->get();
         $customers = User::where('role', User::ROLE_CUSTOMER)->orderBy('name')->get();
         $suggestedTrackingNumber = $this->shipmentService->generateTrackingNumber();
 
@@ -110,7 +110,7 @@ class ShipmentController extends Controller
         $this->authorize('update', $shipment);
 
         $carriers = Carrier::where('is_active', true)->orderBy('name')->get();
-        $locations = Location::orderBy('city')->get();
+        $locations = Location::orderBy('country')->orderBy('city')->get();
         $customers = User::where('role', User::ROLE_CUSTOMER)->orderBy('name')->get();
 
         return view('shipments.edit', compact('shipment', 'carriers', 'locations', 'customers'));

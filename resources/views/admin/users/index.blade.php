@@ -1,18 +1,18 @@
 @extends('layouts.app')
 
-@section('title', 'User Management')
-@section('page-title', 'System User Management')
+@section('title', __('User Management'))
+@section('page-title', __('System User Management'))
 
 @section('content')
 <div class="space-y-6">
 
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-            <h1 class="text-xl font-bold text-slate-900">User Management & Permissions</h1>
-            <p class="text-xs text-slate-500">Configure role-based access for system administrators, logistics operators, and customer accounts</p>
+            <h1 class="text-xl font-bold text-slate-900">{{ __('User Management & Permissions') }}</h1>
+            <p class="text-xs text-slate-500">{{ __('Configure role-based access for system administrators, logistics operators, and customer accounts') }}</p>
         </div>
         <button onclick="document.getElementById('userModal').classList.remove('hidden')" class="btn-primary text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs transition space-x-2">
-            <span>+ Create New User</span>
+            <span>{{ __('+ Create New User') }}</span>
         </button>
     </div>
 
@@ -22,13 +22,13 @@
             <table class="w-full text-left text-xs text-slate-600">
                 <thead class="bg-slate-50 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-200">
                     <tr>
-                        <th class="py-3.5 px-4">User Details</th>
-                        <th class="py-3.5 px-4">Role Permission</th>
-                        <th class="py-3.5 px-4">Organization / Company</th>
-                        <th class="py-3.5 px-4">Shipments</th>
-                        <th class="py-3.5 px-4">Account Status</th>
-                        <th class="py-3.5 px-4">Registration</th>
-                        <th class="py-3.5 px-4 text-right">Action</th>
+                        <th class="py-3.5 px-4">{{ __('User Details') }}</th>
+                        <th class="py-3.5 px-4">{{ __('Role Permission') }}</th>
+                        <th class="py-3.5 px-4">{{ __('Organization / Company') }}</th>
+                        <th class="py-3.5 px-4">{{ __('Shipments') }}</th>
+                        <th class="py-3.5 px-4">{{ __('Account Status') }}</th>
+                        <th class="py-3.5 px-4">{{ __('Registration') }}</th>
+                        <th class="py-3.5 px-4 text-right">{{ __('Action') }}</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -80,52 +80,52 @@
 <div id="userModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h3 class="text-sm font-bold text-slate-900 uppercase">Create New System Account</h3>
+            <h3 class="text-sm font-bold text-slate-900 uppercase">{{ __('Create New System Account') }}</h3>
             <button onclick="document.getElementById('userModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
         </div>
 
         <form method="POST" action="{{ route('admin.users.store') }}" class="space-y-3.5 text-xs">
             @csrf
             <div>
-                <label class="block font-bold text-slate-700 mb-1">Full Name *</label>
+                <label class="block font-bold text-slate-700 mb-1">{{ __('Full Name') }} *</label>
                 <input type="text" name="name" required placeholder="User Full Name" class="form-input text-xs">
             </div>
             <div>
-                <label class="block font-bold text-slate-700 mb-1">Email Address *</label>
+                <label class="block font-bold text-slate-700 mb-1">{{ __('Email Address') }} *</label>
                 <input type="email" name="email" required placeholder="user@cargotrace.com" class="form-input text-xs">
             </div>
             <div>
-                <label class="block font-bold text-slate-700 mb-1">Role Permission *</label>
+                <label class="block font-bold text-slate-700 mb-1">{{ __('Role Permission') }} *</label>
                 <select name="role" required class="form-input text-xs">
-                    <option value="customer">Customer</option>
-                    <option value="operator">Logistics Operator</option>
-                    <option value="admin">System Administrator</option>
+                    <option value="customer">{{ __('Customer') }}</option>
+                    <option value="operator">{{ __('Logistics Operator') }}</option>
+                    <option value="admin">{{ __('System Administrator') }}</option>
                 </select>
             </div>
             <div>
-                <label class="block font-bold text-slate-700 mb-1">Password *</label>
+                <label class="block font-bold text-slate-700 mb-1">{{ __('Password') }} *</label>
                 <input type="password" name="password" required placeholder="Min. 6 characters" class="form-input text-xs">
             </div>
             <div class="grid grid-cols-2 gap-2">
                 <div>
-                    <label class="block font-bold text-slate-700 mb-1">Company / Org</label>
+                    <label class="block font-bold text-slate-700 mb-1">{{ __('Company / Org') }}</label>
                     <input type="text" name="company" placeholder="PT..." class="form-input text-xs">
                 </div>
                 <div>
-                    <label class="block font-bold text-slate-700 mb-1">Phone</label>
+                    <label class="block font-bold text-slate-700 mb-1">{{ __('Phone') }}</label>
                     <input type="text" name="phone" placeholder="+62..." class="form-input text-xs">
                 </div>
             </div>
             <div>
-                <label class="block font-bold text-slate-700 mb-1">Account Status</label>
+                <label class="block font-bold text-slate-700 mb-1">{{ __('Account Status') }}</label>
                 <select name="is_active" class="form-input text-xs">
-                    <option value="1">Active</option>
-                    <option value="0">Deactivated</option>
+                    <option value="1">{{ __('Active') }}</option>
+                    <option value="0">{{ __('Deactivated') }}</option>
                 </select>
             </div>
             <div class="flex items-center justify-end space-x-2 pt-2 border-t border-slate-100">
-                <button type="button" onclick="document.getElementById('userModal').classList.add('hidden')" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold">Cancel</button>
-                <button type="submit" class="btn-primary text-xs font-bold px-4 py-2 rounded-xl">Create Account</button>
+                <button type="button" onclick="document.getElementById('userModal').classList.add('hidden')" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold">{{ __('Cancel') }}</button>
+                <button type="submit" class="btn-primary text-xs font-bold px-4 py-2 rounded-xl">{{ __('Create Account') }}</button>
             </div>
         </form>
     </div>

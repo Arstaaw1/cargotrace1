@@ -132,6 +132,8 @@ class CargoTraceMasterTest extends TestCase
     public function test_adding_tracking_event_updates_shipment_status_and_coordinates(): void
     {
         $shipment = Shipment::where('status', '!=', Shipment::STATUS_DELIVERED)->first();
+        $shipment->estimated_delivery = now()->addDay();
+        $shipment->save();
 
         $response = $this->actingAs($this->operator)->post("/shipments/{$shipment->id}/tracking", [
             'status'        => 'in_transit',
@@ -147,6 +149,7 @@ class CargoTraceMasterTest extends TestCase
         $shipment->refresh();
 
         $this->assertEquals('in_transit', $shipment->status);
+        $this->assertFalse($shipment->is_delayed);
         $this->assertEquals(1.250000, $shipment->current_lat);
         $this->assertEquals('Strait of Malacca Checkpoint', $shipment->current_location_name);
     }

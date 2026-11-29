@@ -74,13 +74,21 @@ class AuditLogSecurityAndFilterTest extends TestCase
 
     public function test_admin_can_view_audit_logs_with_stats_and_pagination(): void
     {
-        $response = $this->actingAs($this->admin)->get(route('admin.audit.index'));
+        $response = $this->actingAs($this->admin)
+            ->withSession(['locale' => 'id'])
+            ->get(route('admin.audit.index'));
         $response->assertStatus(200);
-        $response->assertSee('Security &amp; Operational Audit Logs', false);
+        $response->assertSee('Log Keamanan &amp; Operasional', false);
         $response->assertSee('Immutable Read-Only Trail');
         $response->assertSee('Total Audit Logs');
         $response->assertSee('Operational Activities');
         $response->assertSee('Test Suite Artifacts');
+
+        $englishResponse = $this->actingAs($this->admin)
+            ->withSession(['locale' => 'en'])
+            ->get(route('admin.audit.index'));
+        $englishResponse->assertStatus(200);
+        $englishResponse->assertSee('Security &amp; Operational Audit Logs', false);
     }
 
     public function test_audit_logs_can_be_filtered_by_search_keyword(): void

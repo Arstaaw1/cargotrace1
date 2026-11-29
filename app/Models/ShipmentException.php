@@ -48,6 +48,6 @@ class ShipmentException extends Model
 
     public function getTypeLabelAttribute(): string
     {
-        return ucwords(str_replace('_', ' ', $this->type));
+        return __(ucwords(str_replace('_', ' ', $this->type)));
     }
 }

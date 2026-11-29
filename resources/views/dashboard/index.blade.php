@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Global Operations Dashboard')
-@section('page-title', 'Global Operations Dashboard')
+@section('title', __('Global Operations Dashboard'))
+@section('page-title', __('Global Operations Dashboard'))
 
 @push('styles')
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />

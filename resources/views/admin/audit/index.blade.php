@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Security & Operational Audit Logs')
-@section('page-title', 'Security Audit Trail')
+@section('title', __('Security & Operational Audit Logs'))
+@section('page-title', __('Security Audit Trail'))
 
 @section('content')
 <div class="space-y-6">
@@ -10,7 +10,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
             <div class="flex items-center space-x-2">
-                <h1 class="text-xl font-bold text-slate-900">Security & Operational Audit Logs</h1>
+                <h1 class="text-xl font-bold text-slate-900">{{ __('Security & Operational Audit Logs') }}</h1>
                 <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold border border-slate-200">
                     Immutable Read-Only Trail
                 </span>
@@ -84,14 +84,14 @@
                 
                 {{-- Search Keyword --}}
                 <div>
-                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Search Keyword</label>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">{{ __('Search Keyword') }}</label>
                     <input type="text" name="search" value="{{ request('search') }}"
                            placeholder="Tracking #, action, IP, user..." class="form-input text-xs">
                 </div>
 
                 {{-- Module Filter --}}
                 <div>
-                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Target Module</label>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">{{ __('Target Module') }}</label>
                     <select name="module" class="form-input text-xs font-medium">
                         <option value="">All Modules</option>
                         @foreach($availableModules as $mod)
@@ -104,7 +104,7 @@
 
                 {{-- User Filter --}}
                 <div>
-                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Operating User</label>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">{{ __('Operating User') }}</label>
                     <select name="user_id" class="form-input text-xs font-medium">
                         <option value="">All Users</option>
                         @foreach($availableUsers as $u)
@@ -117,7 +117,7 @@
 
                 {{-- Action Event Filter --}}
                 <div>
-                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Action Event</label>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">{{ __('Action Event') }}</label>
                     <select name="action_type" class="form-input text-xs font-medium">
                         <option value="">All Action Types</option>
                         @foreach($availableActions as $act)
@@ -135,7 +135,7 @@
                 
                 {{-- Category Scope --}}
                 <div>
-                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Activity Scope</label>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">{{ __('Activity Scope') }}</label>
                     <select name="category" class="form-input text-xs font-medium">
                         <option value="">All Scopes (Everything)</option>
                         <option value="operational" {{ request('category') === 'operational' ? 'selected' : '' }}>Operational Only (Valid)</option>
@@ -146,19 +146,19 @@
 
                 {{-- Date From --}}
                 <div>
-                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Date From</label>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">{{ __('Date From') }}</label>
                     <input type="date" name="date_from" value="{{ request('date_from') }}" class="form-input text-xs">
                 </div>
 
                 {{-- Date To --}}
                 <div>
-                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Date To</label>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">{{ __('Date To') }}</label>
                     <input type="date" name="date_to" value="{{ request('date_to') }}" class="form-input text-xs">
                 </div>
 
                 {{-- Per Page --}}
                 <div>
-                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Page Density</label>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">{{ __('Page Density') }}</label>
                     <select name="per_page" class="form-input text-xs">
                         <option value="15" {{ request('per_page', '15') == '15' ? 'selected' : '' }}>15 rows / page</option>
                         <option value="25" {{ request('per_page') == '25' ? 'selected' : '' }}>25 rows / page</option>
@@ -239,12 +239,12 @@
             <table class="w-full text-left text-xs text-slate-600">
                 <thead class="bg-slate-50/70 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-200">
                     <tr>
-                        <th class="py-3.5 px-4 font-bold">Timestamp (UTC)</th>
-                        <th class="py-3.5 px-4 font-bold">Operating User</th>
-                        <th class="py-3.5 px-4 font-bold">Module</th>
-                        <th class="py-3.5 px-4 font-bold">Action Event</th>
-                        <th class="py-3.5 px-4 font-bold">Chronological Activity Description</th>
-                        <th class="py-3.5 px-4 font-bold text-right">Source IP</th>
+                        <th class="py-3.5 px-4 font-bold">{{ __('Timestamp (UTC)') }}</th>
+                        <th class="py-3.5 px-4 font-bold">{{ __('Operating User') }}</th>
+                        <th class="py-3.5 px-4 font-bold">{{ __('Module') }}</th>
+                        <th class="py-3.5 px-4 font-bold">{{ __('Action Event') }}</th>
+                        <th class="py-3.5 px-4 font-bold">{{ __('Chronological Activity Description') }}</th>
+                        <th class="py-3.5 px-4 font-bold text-right">{{ __('Source IP') }}</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">

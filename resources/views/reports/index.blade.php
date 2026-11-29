@@ -50,20 +50,20 @@
     {{-- Carrier Reliability Performance Table --}}
     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
         <div>
-            <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide">Carrier Operational Reliability Scorecard</h3>
-            <p class="text-xs text-slate-500">Benchmark delivery fulfillment and delayed ratios across international carrier providers</p>
+            <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide">{{ __('Carrier Operational Reliability Scorecard') }}</h3>
+            <p class="text-xs text-slate-500">{{ __('Benchmark delivery fulfillment and delayed ratios across international carrier providers') }}</p>
         </div>
 
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs text-slate-600">
                 <thead class="bg-slate-50 text-slate-400 uppercase text-[10px] tracking-wider border-y border-slate-200">
                     <tr>
-                        <th class="py-3 px-3">Carrier Partner</th>
-                        <th class="py-3 px-3">Service Type</th>
-                        <th class="py-3 px-3">Assigned Cargo</th>
-                        <th class="py-3 px-3">Delivered</th>
-                        <th class="py-3 px-3">Delayed</th>
-                        <th class="py-3 px-3">Fulfillment Rate</th>
+                        <th class="py-3 px-3">{{ __('Carrier Partner') }}</th>
+                        <th class="py-3 px-3">{{ __('Service Type') }}</th>
+                        <th class="py-3 px-3">{{ __('Assigned Cargo') }}</th>
+                        <th class="py-3 px-3">{{ __('Delivered') }}</th>
+                        <th class="py-3 px-3">{{ __('Delayed') }}</th>
+                        <th class="py-3 px-3">{{ __('Fulfillment Rate') }}</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -85,7 +85,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="6" class="py-8 text-center text-slate-400">No carrier performance data available.</td>
+                        <td colspan="6" class="py-8 text-center text-slate-400">{{ __('No carrier performance data available.') }}</td>
                     </tr>
                     @endforelse
                 </tbody>

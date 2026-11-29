@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Shipment ' . $shipment->tracking_number . ' — CargoTrace')
-@section('page-title', 'Shipment Manifest & Trajectory')
+@section('title', __('Shipment') . ' ' . $shipment->tracking_number . ' — CargoTrace')
+@section('page-title', __('Shipment Manifest & Trajectory'))
 
 @push('styles')
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -438,23 +438,23 @@
         
         <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-2">
             <div>
-                <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide">Historical Tracking Timeline</h3>
-                <p class="text-xs text-slate-500">Chronological verification checkpoints logged along the journey from booking to destination</p>
+                <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide">{{ __('Historical Tracking Timeline') }}</h3>
+                <p class="text-xs text-slate-500">{{ __('Chronological verification checkpoints logged along the journey from booking to destination') }}</p>
             </div>
             <span class="text-xs font-bold text-slate-700 bg-slate-100 px-3 py-1 rounded-xl w-fit">
-                {{ $shipment->trackingEventsChronological->count() }} Checkpoints Logged
+                {{ $shipment->trackingEventsChronological->count() }} {{ __('Checkpoints Logged') }}
             </span>
         </div>
 
         {{-- Visual Process Steps Indicator --}}
         @php
             $stages = [
-                ['key' => 'confirmed',        'label' => 'Confirmed'],
-                ['key' => 'picked_up',        'label' => 'Picked Up'],
-                ['key' => 'in_transit',       'label' => 'In Transit'],
-                ['key' => 'at_port',          'label' => 'At Port / Customs'],
-                ['key' => 'out_for_delivery', 'label' => 'Out for Delivery'],
-                ['key' => 'delivered',        'label' => 'Delivered'],
+                ['key' => 'confirmed',        'label' => __('Confirmed')],
+                ['key' => 'picked_up',        'label' => __('Picked Up')],
+                ['key' => 'in_transit',       'label' => __('In Transit')],
+                ['key' => 'at_port',          'label' => __('At Port / Customs')],
+                ['key' => 'out_for_delivery', 'label' => __('Out for Delivery')],
+                ['key' => 'delivered',        'label' => __('Delivered')],
             ];
             $currentStatus = $shipment->status;
             $passed = true;
@@ -513,7 +513,7 @@
                 </div>
             </div>
             @empty
-            <p class="text-xs text-slate-400 py-8 text-center">No tracking events recorded yet for this manifest.</p>
+            <p class="text-xs text-slate-400 py-8 text-center">{{ __('No tracking events recorded yet for this manifest.') }}</p>
             @endforelse
         </div>
 
@@ -526,14 +526,14 @@
 <div id="eventModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h3 class="text-sm font-bold text-slate-900 uppercase">Log Tracking Checkpoint</h3>
+            <h3 class="text-sm font-bold text-slate-900 uppercase">{{ __('Log Tracking Checkpoint') }}</h3>
             <button onclick="document.getElementById('eventModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
         </div>
 
         <form method="POST" action="{{ route('tracking.store', $shipment->id) }}" class="space-y-3.5 text-xs">
             @csrf
             <div>
-                <label class="block font-bold text-slate-700 mb-1">Status Transition</label>
+                <label class="block font-bold text-slate-700 mb-1">{{ __('Status Transition') }}</label>
                 <select name="status" class="form-input text-xs" required>
                     @foreach($shipment->allowedNextStatuses() as $st)
                         <option value="{{ $st }}" {{ $shipment->status === $st ? 'selected' : '' }}>
@@ -543,35 +543,35 @@
                 </select>
             </div>
             <div>
-                <label class="block font-bold text-slate-700 mb-1">Event Checkpoint Title *</label>
+                <label class="block font-bold text-slate-700 mb-1">{{ __('Event Checkpoint Title') }} *</label>
                 <input type="text" name="title" required placeholder="e.g. Departed Singapore Transshipment Hub" class="form-input text-xs">
             </div>
             <div>
-                <label class="block font-bold text-slate-700 mb-1">Location Facility Name *</label>
+                <label class="block font-bold text-slate-700 mb-1">{{ __('Location Facility Name') }} *</label>
                 <input type="text" name="location_name" required placeholder="e.g. Port of Singapore Terminal 3" class="form-input text-xs">
             </div>
             <div class="grid grid-cols-2 gap-2">
                 <div>
-                    <label class="block font-bold text-slate-700 mb-1">Latitude</label>
+                    <label class="block font-bold text-slate-700 mb-1">{{ __('Latitude') }}</label>
                     <input type="number" step="any" name="latitude" placeholder="1.2644" value="{{ $shipment->current_lat }}" class="form-input text-xs">
                 </div>
                 <div>
-                    <label class="block font-bold text-slate-700 mb-1">Longitude</label>
+                    <label class="block font-bold text-slate-700 mb-1">{{ __('Longitude') }}</label>
                     <input type="number" step="any" name="longitude" placeholder="103.8400" value="{{ $shipment->current_lng }}" class="form-input text-xs">
                 </div>
             </div>
             <div>
-                <label class="block font-bold text-slate-700 mb-1">Event Timestamp *</label>
+                <label class="block font-bold text-slate-700 mb-1">{{ __('Event Timestamp') }} *</label>
                 <input type="datetime-local" name="event_time" value="{{ now()->format('Y-m-d\TH:i') }}" required class="form-input text-xs">
             </div>
             <div>
-                <label class="block font-bold text-slate-700 mb-1">Operational Description</label>
-                <textarea name="description" rows="2" class="form-input text-xs" placeholder="Checkpoint inspection notes..."></textarea>
+                <label class="block font-bold text-slate-700 mb-1">{{ __('Operational Description') }}</label>
+                <textarea name="description" rows="2" class="form-input text-xs" placeholder="{{ __('Checkpoint inspection notes...') }}"></textarea>
             </div>
 
             <div class="flex items-center justify-end space-x-2 pt-2 border-t border-slate-100">
-                <button type="button" onclick="document.getElementById('eventModal').classList.add('hidden')" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold">Cancel</button>
-                <button type="submit" class="btn-primary text-xs font-bold px-4 py-2 rounded-xl">Save Checkpoint</button>
+                <button type="button" onclick="document.getElementById('eventModal').classList.add('hidden')" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold">{{ __('Cancel') }}</button>
+                <button type="submit" class="btn-primary text-xs font-bold px-4 py-2 rounded-xl">{{ __('Save Checkpoint') }}</button>
             </div>
         </form>
     </div>

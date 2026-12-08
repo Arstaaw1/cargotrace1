@@ -79,16 +79,26 @@ class AuditLogSecurityAndFilterTest extends TestCase
             ->get(route('admin.audit.index'));
         $response->assertStatus(200);
         $response->assertSee('Log Keamanan &amp; Operasional', false);
-        $response->assertSee('Immutable Read-Only Trail');
-        $response->assertSee('Total Audit Logs');
-        $response->assertSee('Operational Activities');
-        $response->assertSee('Test Suite Artifacts');
+        $response->assertSee(__('Immutable Read-Only Trail'));
+        $response->assertSee(__('Total Audit Logs'));
+        $response->assertSee(__('Operational Activities'));
+        $response->assertSee(__('Test Suite Artifacts'));
+        $response->assertSee('PELACAKAN');
+        $response->assertSee('Event Pelacakan Ditambahkan');
+        $response->assertSee('Pengiriman CT-TEST-9999 dibuat.');
 
         $englishResponse = $this->actingAs($this->admin)
             ->withSession(['locale' => 'en'])
             ->get(route('admin.audit.index'));
         $englishResponse->assertStatus(200);
         $englishResponse->assertSee('Security &amp; Operational Audit Logs', false);
+        $englishResponse->assertSee('Immutable Read-Only Trail');
+        $englishResponse->assertSee('Total Audit Logs');
+        $englishResponse->assertSee('Operational Activities');
+        $englishResponse->assertSee('Test Suite Artifacts');
+        $englishResponse->assertSee('TRACKING');
+        $englishResponse->assertSee('Tracking Event Added');
+        $englishResponse->assertSee('Shipment CT-TEST-9999 created.');
     }
 
     public function test_audit_logs_can_be_filtered_by_search_keyword(): void
@@ -118,7 +128,7 @@ class AuditLogSecurityAndFilterTest extends TestCase
             'category' => 'testing'
         ]));
         $responseTest->assertStatus(200);
-        $responseTest->assertSee('Test Artifact');
+        $responseTest->assertSee(__('Test Artifact'));
 
         // Filter operational category
         $responseOp = $this->actingAs($this->admin)->get(route('admin.audit.index', [

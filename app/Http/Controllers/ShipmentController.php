@@ -8,6 +8,7 @@ use App\Models\Shipment;
 use App\Models\User;
 use App\Services\AuditService;
 use App\Services\ShipmentService;
+use App\Services\WeatherService;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -18,7 +19,8 @@ class ShipmentController extends Controller
     use AuthorizesRequests;
 
     public function __construct(
-        protected ShipmentService $shipmentService
+        protected ShipmentService $shipmentService,
+        protected WeatherService $weatherService
     ) {}
 
     public function index(Request $request): View
@@ -102,7 +104,16 @@ class ShipmentController extends Controller
             'exceptions',
         ]);
 
-        return view('shipments.show', compact('shipment'));
+        $originWeather = $this->weatherService->getCurrentWeather(
+            $shipment->origin?->latitude,
+            $shipment->origin?->longitude
+        );
+        $destinationWeather = $this->weatherService->getCurrentWeather(
+            $shipment->destination?->latitude,
+            $shipment->destination?->longitude
+        );
+
+        return view('shipments.show', compact('shipment', 'originWeather', 'destinationWeather'));
     }
 
     public function edit(Shipment $shipment): View

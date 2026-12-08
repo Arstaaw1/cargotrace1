@@ -76,7 +76,7 @@
                             {{ $c->name }} <span class="text-slate-400 font-mono font-normal">({{ $c->code }})</span>
                         </td>
                         <td class="py-3.5 px-3 uppercase text-blue-700 font-bold text-[10px]">
-                            {{ $c->service_type }} FREIGHT
+                            {{ strtoupper(__($c->service_type)) }} {{ __('FREIGHT') }}
                         </td>
                         <td class="py-3.5 px-3 font-bold text-slate-800">{{ $c->shipments_count }}</td>
                         <td class="py-3.5 px-3 text-emerald-600 font-extrabold">{{ $c->delivered_count }}</td>

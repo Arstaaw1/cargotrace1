@@ -160,7 +160,7 @@
                                 {{ $s->tracking_number }}
                             </a>
                             @if($s->reference_number)
-                                <div class="text-[10px] text-slate-400 font-sans">Ref: {{ $s->reference_number }}</div>
+                                <div class="text-[10px] text-slate-400 font-sans">{{ __('Ref:') }} {{ $s->reference_number }}</div>
                             @endif
                             @if($s->is_delayed)
                                 <span class="inline-block mt-0.5 px-1.5 py-0.2 text-[9px] font-bold bg-red-100 text-red-600 rounded">
@@ -212,7 +212,7 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                                         </svg>
                                     </div>
-                                    <h4 class="font-bold text-slate-800 text-sm">{{ __('Belum Ada Pengiriman') }}</h4>
+                                    <h4 class="font-bold text-slate-800 text-sm">{{ __('No Shipments Yet') }}</h4>
                                     <p class="text-xs text-slate-500 leading-relaxed">{{ __("You don't have any shipments yet. Your shipment information will appear here once it has been registered.") }}</p>
                                 </div>
                             @else

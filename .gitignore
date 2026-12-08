@@ -22,3 +22,7 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+/infinityfree_deploy
+/cargotrace_deploy.zip
+/database/cargotrace_infinityfree.sql
+/.htaccess.root

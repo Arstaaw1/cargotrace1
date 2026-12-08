@@ -317,7 +317,7 @@
                 </span>
             </div>
             <p class="text-slate-400 italic">
-                * Simulated AIS & GNSS Telemetry — CargoTrace Logistics Platform.
+                * {{ __('Simulated AIS & GNSS Telemetry — CargoTrace Logistics Platform.') }}
             </p>
         </div>
 
@@ -379,7 +379,7 @@
                         </div>
                         <div>
                             <p class="text-xs font-bold text-slate-900">{{ $c->name }}</p>
-                            <p class="text-[11px] text-slate-500">{{ $c->country }} • Service: <span class="font-bold text-teal-700 uppercase">{{ $c->service_type }}</span></p>
+                            <p class="text-[11px] text-slate-500">{{ $c->country }} • {{ __('Service') }}: <span class="font-bold text-teal-700 uppercase">{{ strtoupper(__($c->service_type)) }}</span></p>
                         </div>
                     </div>
 
@@ -473,7 +473,7 @@
                 </div>
 
                 <h4 class="text-sm font-extrabold text-slate-900 mb-1.5">
-                    {{ __('Belum Ada Pengiriman') }}
+                    {{ __('No Shipments Yet') }}
                 </h4>
                 <p class="text-xs sm:text-sm text-slate-500 max-w-lg mx-auto leading-relaxed">
                     {{ __("You don't have any shipments yet. Your shipment information will appear here once it has been registered.") }}
@@ -516,13 +516,13 @@
                                 @endif
                             </td>
                             <td class="py-3 px-3">
-                                <span class="font-bold text-slate-800">{{ $s->origin->city ?? 'Origin' }}</span>
+                                <span class="font-bold text-slate-800">{{ $s->origin->city ?? __('Origin') }}</span>
                                 <span class="text-slate-400 font-normal">&rarr;</span>
-                                <span class="font-bold text-slate-800">{{ $s->destination->city ?? 'Dest' }}</span>
+                                <span class="font-bold text-slate-800">{{ $s->destination->city ?? __('Destination') }}</span>
                             </td>
                             <td class="py-3 px-3 font-medium text-slate-700">
-                                <div>{{ $s->carrier->name ?? 'Unassigned' }}</div>
-                                <span class="text-[10px] font-bold text-blue-600 uppercase">{{ $s->transport_mode }}</span>
+                                <div>{{ $s->carrier->name ?? __('Unassigned') }}</div>
+                                <span class="text-[10px] font-bold text-blue-600 uppercase">{{ strtoupper(__($s->transport_mode)) }}</span>
                             </td>
                             <td class="py-3 px-3">
                                 <span class="badge badge-{{ $s->status }}">

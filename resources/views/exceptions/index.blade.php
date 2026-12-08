@@ -49,7 +49,7 @@
                         </td>
                         <td class="py-3.5 px-4">
                             <span class="px-2 py-0.5 rounded text-[10px] font-bold {{ $ex->severity === 'high' ? 'bg-red-100 text-red-700' : ($ex->severity === 'medium' ? 'bg-amber-100 text-amber-700' : 'bg-blue-100 text-blue-700') }}">
-                                {{ strtoupper($ex->severity) }}
+                                {{ $ex->severity_label }}
                             </span>
                         </td>
                         <td class="py-3.5 px-4 max-w-xs">
@@ -60,7 +60,7 @@
                         </td>
                         <td class="py-3.5 px-4">
                             <span class="px-2 py-0.5 rounded text-[10px] font-bold {{ $ex->status === 'resolved' || $ex->status === 'closed' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800' }}">
-                                {{ strtoupper($ex->status) }}
+                                {{ $ex->status_label }}
                             </span>
                         </td>
                         <td class="py-3.5 px-4 text-slate-400 font-mono text-[11px]">

@@ -50,4 +50,24 @@ class ShipmentException extends Model
     {
         return __(ucwords(str_replace('_', ' ', $this->type)));
     }
+
+    public function getSeverityLabelAttribute(): string
+    {
+        return match (strtolower($this->severity)) {
+            'high'   => strtoupper(__('High')),
+            'medium' => strtoupper(__('Medium')),
+            'low'    => strtoupper(__('Low')),
+            default  => strtoupper($this->severity),
+        };
+    }
+
+    public function getStatusLabelAttribute(): string
+    {
+        return match (strtolower($this->status)) {
+            'open'     => strtoupper(__('Open')),
+            'resolved' => strtoupper(__('Resolved')),
+            'closed'   => strtoupper(__('Closed')),
+            default    => strtoupper($this->status),
+        };
+    }
 }

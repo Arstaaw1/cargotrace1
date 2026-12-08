@@ -47,21 +47,21 @@
                         <td class="py-3.5 px-4 font-bold text-slate-900">{{ $u->shipments_count }}</td>
                         <td class="py-3.5 px-4">
                             <span class="px-2 py-0.5 rounded text-[10px] font-bold {{ $u->is_active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-red-50 text-red-700 border border-red-200' }}">
-                                {{ $u->is_active ? 'ACTIVE' : 'DEACTIVATED' }}
+                                {{ $u->is_active ? __('ACTIVE') : __('DEACTIVATED') }}
                             </span>
                         </td>
                         <td class="py-3.5 px-4 text-slate-400 font-mono text-[11px]">{{ $u->created_at->format('M d, Y') }}</td>
                         <td class="py-3.5 px-4 text-right">
                             @if($u->id !== auth()->id())
-                            <form method="POST" action="{{ route('admin.users.destroy', $u->id) }}" onsubmit="return confirm('Are you sure you want to delete this user?')" class="inline">
+                            <form method="POST" action="{{ route('admin.users.destroy', $u->id) }}" onsubmit="return confirm('{{ __('Are you sure you want to delete this user?') }}')" class="inline">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-xs font-bold text-red-600 hover:text-red-800 hover:underline">
-                                    Delete
+                                    {{ __('Delete') }}
                                 </button>
                             </form>
                             @else
-                            <span class="text-[11px] text-slate-400 italic">Self</span>
+                            <span class="text-[11px] text-slate-400 italic">{{ __('Self') }}</span>
                             @endif
                         </td>
                     </tr>
@@ -88,7 +88,7 @@
             @csrf
             <div>
                 <label class="block font-bold text-slate-700 mb-1">{{ __('Full Name') }} *</label>
-                <input type="text" name="name" required placeholder="User Full Name" class="form-input text-xs">
+                <input type="text" name="name" required placeholder="{{ __('User Full Name') }}" class="form-input text-xs">
             </div>
             <div>
                 <label class="block font-bold text-slate-700 mb-1">{{ __('Email Address') }} *</label>
@@ -104,7 +104,7 @@
             </div>
             <div>
                 <label class="block font-bold text-slate-700 mb-1">{{ __('Password') }} *</label>
-                <input type="password" name="password" required placeholder="Min. 6 characters" class="form-input text-xs">
+                <input type="password" name="password" required placeholder="{{ __('Min. 6 characters') }}" class="form-input text-xs">
             </div>
             <div class="grid grid-cols-2 gap-2">
                 <div>

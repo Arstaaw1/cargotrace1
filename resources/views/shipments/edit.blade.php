@@ -34,7 +34,7 @@
         {{-- Routing & Carrier --}}
         <div>
             <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide border-b border-slate-100 pb-2 mb-4">
-                1. Routing Hubs & Assigned Carrier
+                1. {{ __('Routing Hubs & Assigned Carrier') }}
             </h3>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div>
@@ -175,8 +175,8 @@
         </div>
 
         <div class="flex items-center justify-end space-x-3 pt-4 border-t border-slate-100">
-            <a href="{{ route('shipments.show', $shipment->id) }}" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold">Cancel</a>
-            <button type="submit" class="btn-primary text-xs font-bold px-5 py-2.5 rounded-xl shadow-xs">Update Shipment Manifest</button>
+            <a href="{{ route('shipments.show', $shipment->id) }}" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold">{{ __('Cancel') }}</a>
+            <button type="submit" class="btn-primary text-xs font-bold px-5 py-2.5 rounded-xl shadow-xs">{{ __('Update Shipment Manifest') }}</button>
         </div>
 
     </form>

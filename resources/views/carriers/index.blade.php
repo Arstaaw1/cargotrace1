@@ -33,7 +33,7 @@
 
             <div>
                 <h3 class="text-base font-extrabold text-slate-900">{{ $c->name }}</h3>
-                <p class="text-xs text-slate-500">{{ $c->country }} • Service: <span class="font-bold text-blue-600 uppercase">{{ strtoupper(__($c->service_type)) }}</span></p>
+                <p class="text-xs text-slate-500">{{ $c->country }} • {{ __('Service') }}: <span class="font-bold text-blue-600 uppercase">{{ strtoupper(__($c->service_type)) }}</span></p>
             </div>
 
             <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">

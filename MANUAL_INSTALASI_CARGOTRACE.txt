@@ -1,0 +1,263 @@
+================================================================================
+              MANUAL INSTALASI & MENJALANKAN APLIKASI CARGOTRACE
+           Global Shipment Visibility & Tracking Platform (Laravel 12)
+================================================================================
+
+Dokumen ini berisi panduan langkah demi langkah untuk menginstal,
+mengonfigurasi, dan menjalankan aplikasi CargoTrace di lingkungan lokal
+berdasarkan konfigurasi resmi source code project.
+
+Spesifikasi Teknologi Project:
+- Nama Aplikasi   : CargoTrace — Global Shipment Visibility & Tracking Platform
+- Framework       : Laravel 12 (^12.0)
+- Bahasa / PHP    : PHP 8.3 (minimal PHP ^8.2 sesuai composer.json)
+- Database        : MySQL
+- Frontend        : Blade, Tailwind CSS v4 (@tailwindcss/vite ^4.0.0), JavaScript
+- Build Tool      : Vite (^7.0.7) & laravel-vite-plugin (^2.0.0)
+- Autentikasi API : Laravel Sanctum (^4.5)
+
+--------------------------------------------------------------------------------
+1. PERSYARATAN SOFTWARE YANG HARUS DIINSTAL
+--------------------------------------------------------------------------------
+Pastikan perangkat komputer/laptop Anda sudah memiliki software berikut:
+
+1. PHP versi 8.3 (minimal PHP 8.2)
+   Pastikan ekstensi PHP berikut aktif di file php.ini:
+   - bcmath
+   - ctype
+   - curl
+   - dom
+   - fileinfo
+   - json
+   - mbstring
+   - openssl
+   - pcre
+   - pdo
+   - pdo_mysql
+   - tokenizer
+   - xml
+
+2. Composer (Dependency Manager untuk PHP)
+   Cek instalasi melalui terminal:
+   > composer --version
+
+3. Node.js dan NPM (untuk mengompilasi asset Tailwind CSS v4 & Vite)
+   Cek instalasi melalui terminal:
+   > node -v
+   > npm -v
+
+4. MySQL Server (atau MariaDB yang kompatibel)
+   Dapat menggunakan Laragon, XAMPP, atau instalasi MySQL Server terpisah.
+
+5. Web Browser modern (Google Chrome, Microsoft Edge, atau Mozilla Firefox).
+
+6. Git (opsional, jika mengambil source code melalui repository Git).
+
+--------------------------------------------------------------------------------
+2. MENDOWNLOAD & MENYIAPKAN FOLDER PROJECT DARI GITHUB
+--------------------------------------------------------------------------------
+Source code aplikasi CargoTrace tersedia di akun GitHub:
+- Akun GitHub     : https://github.com/Arstaaw1
+- Repository      : https://github.com/Arstaaw1/cargotrace1
+
+Pilih salah satu cara berikut untuk mengunduh project ke komputer Anda:
+
+Cara A — Menggunakan Git Clone (Direkomendasikan):
+1. Buka terminal (Command Prompt / PowerShell / Terminal Laragon) di folder
+   kerja Anda (misalnya D:\laragon\www atau C:\xampp\htdocs).
+2. Jalankan perintah berikut untuk mengunduh repository:
+   > git clone https://github.com/Arstaaw1/cargotrace1.git cargotrace
+3. Masuk ke folder project:
+   > cd cargotrace
+
+Cara B — Download ZIP melalui Browser:
+1. Buka akun GitHub: https://github.com/Arstaaw1 lalu pilih repository
+   "cargotrace1" (atau langsung buka https://github.com/Arstaaw1/cargotrace1).
+2. Klik tombol hijau "<> Code", lalu pilih "Download ZIP".
+3. Ekstrak file ZIP tersebut ke dalam folder kerja Anda, misalnya:
+   - Pengguna Laragon : D:\laragon\www\cargotrace
+   - Pengguna XAMPP   : C:\xampp\htdocs\cargotrace
+4. Buka terminal (Command Prompt / PowerShell / Terminal Laragon), lalu masuk
+   ke folder utama project:
+   > cd path\ke\folder\cargotrace
+
+Pastikan di dalam folder utama terdapat file dan direktori inti seperti:
+app/, bootstrap/, config/, database/, lang/, public/, resources/, routes/,
+storage/, artisan, composer.json, package.json, dan .env.example.
+
+--------------------------------------------------------------------------------
+3. MENGINSTAL DEPENDENCY COMPOSER DAN NPM
+--------------------------------------------------------------------------------
+Jalankan perintah berikut secara berurutan di folder utama project:
+
+1. Instal seluruh package PHP / Laravel (termasuk Laravel Sanctum):
+   > composer install
+
+2. Instal seluruh package frontend (Vite, Tailwind CSS v4, Axios, dll.):
+   > npm install
+
+--------------------------------------------------------------------------------
+4. MEMBUAT DAN MENGATUR DATABASE MYSQL
+--------------------------------------------------------------------------------
+1. Pastikan service MySQL Server sudah berjalan (Start All di Laragon atau
+   Start MySQL di XAMPP Control Panel).
+
+2. Buat database baru di MySQL dengan nama misalnya: cargotrace_db
+   (disarankan menggunakan collation utf8mb4_unicode_ci).
+
+   Jika menggunakan MySQL CLI / Terminal MySQL:
+   > CREATE DATABASE cargotrace_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+   Atau buat database tersebut melalui phpMyAdmin / HeidiSQL / TablePlus.
+
+--------------------------------------------------------------------------------
+5. MENGATUR FILE KONFIGURASI (.env)
+--------------------------------------------------------------------------------
+1. Salin file template .env.example menjadi .env:
+   - Pada Windows CMD:
+     > copy .env.example .env
+   - Pada PowerShell / Git Bash / macOS / Linux:
+     > cp .env.example .env
+
+2. Generate Application Key Laravel:
+   > php artisan key:generate
+
+3. Buka file .env menggunakan text editor, lalu sesuaikan konfigurasi aplikasi
+   dan koneksi MySQL (catatan: secara bawaan .env.example menggunakan sqlite,
+   ubah ke mysql seperti berikut):
+
+   APP_NAME=CargoTrace
+   APP_ENV=local
+   APP_DEBUG=true
+   APP_URL=http://127.0.0.1:8000
+
+   APP_LOCALE=id
+   APP_FALLBACK_LOCALE=id
+
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=cargotrace_db
+   DB_USERNAME=root
+   DB_PASSWORD=
+
+   Keterangan:
+   - Sesuaikan DB_DATABASE dengan nama database MySQL yang Anda buat.
+   - Sesuaikan DB_USERNAME dengan user MySQL lokal Anda (umumnya root).
+   - Pada DB_PASSWORD, kosongkan jika MySQL lokal tidak memakai password, atau
+     isi sesuai password MySQL lokal Anda.
+   - Pastikan nilai berikut tetap sesuai konfigurasi project (.env.example):
+     SESSION_DRIVER=database
+     QUEUE_CONNECTION=database
+     CACHE_STORE=database
+
+--------------------------------------------------------------------------------
+6. MENJALANKAN MIGRATION DAN SEEDER
+--------------------------------------------------------------------------------
+Berdasarkan pemeriksaan pada folder database/migrations/ dan database/seeders/:
+- Migration akan membuat tabel: users, password_reset_tokens, sessions,
+  cache, cache_locks, jobs, job_batches, failed_jobs, personal_access_tokens
+  (Laravel Sanctum), penambahan kolom role & profil user, serta tabel inti
+  CargoTrace (carriers, locations, shipments, tracking_events,
+  shipment_items, shipment_exceptions, notifications, audit_logs).
+- Seeder utama (DatabaseSeeder.php) secara otomatis memuat data mitra
+  pengangkut (carriers), data lokasi hub/pelabuhan global dari
+  GlobalLocationsSeeder::getLocationsData(), data pengiriman, tracking events,
+  exceptions, notifikasi, serta akun demo untuk pengujian.
+
+Jalankan perintah berikut secara berurutan:
+
+1. Jalankan migration untuk membuat seluruh tabel di database MySQL:
+   > php artisan migrate
+
+2. Jalankan seeder untuk mengisi data awal aplikasi:
+   > php artisan db:seed
+
+PENTING:
+- JANGAN menggunakan perintah "php artisan migrate:fresh" atau
+  "php artisan db:wipe" karena kedua perintah tersebut akan menghapus seluruh
+  tabel dan data yang sudah tersimpan di database.
+- Untuk keperluan login uji coba, Anda dapat mendaftarkan akun Customer baru
+  melalui halaman /register atau melihat daftar akun demo pada file
+  database/seeders/DatabaseSeeder.php.
+
+--------------------------------------------------------------------------------
+7. MEMBANGUN ASSET FRONTEND (VITE & TAILWIND CSS V4)
+--------------------------------------------------------------------------------
+CargoTrace menggunakan Vite dengan entry point resources/css/app.css dan
+resources/js/app.js.
+
+- Untuk membangun asset siap pakai (menghasilkan folder public/build/):
+  > npm run build
+
+- Atau, jika sedang dalam tahap pengembangan dan ingin perubahan CSS/JS
+  otomatis ter-reload:
+  > npm run dev
+
+Pastikan langkah "npm run build" berhasil tanpa error sebelum membuka aplikasi
+dengan "php artisan serve".
+
+--------------------------------------------------------------------------------
+8. MENJALANKAN APLIKASI LARAVEL
+--------------------------------------------------------------------------------
+Jalankan server lokal Laravel menggunakan perintah:
+> php artisan serve
+
+Alternatif (opsional untuk mode pengembangan penuh sesuai script di
+composer.json yang menjalankan server, queue listener, log pail, dan vite):
+> composer run dev
+
+Biarkan jendela terminal tetap terbuka selama aplikasi sedang digunakan.
+
+--------------------------------------------------------------------------------
+9. MEMBUKA APLIKASI MELALUI BROWSER
+--------------------------------------------------------------------------------
+1. Buka web browser Anda, lalu akses alamat berikut:
+   http://127.0.0.1:8000
+
+2. Alur akses halaman utama:
+   - Root URL (/) otomatis mengarahkan ke halaman /login (jika belum masuk)
+     atau ke /dashboard (jika sudah login).
+   - Halaman pelacakan publik dapat diakses langsung pada:
+     http://127.0.0.1:8000/track
+   - Pengujian status API Laravel Sanctum dapat dicek pada:
+     http://127.0.0.1:8000/api/health
+
+--------------------------------------------------------------------------------
+10. TROUBLESHOOTING MASALAH INSTALASI UMUM
+--------------------------------------------------------------------------------
+1. Error: "SQLSTATE[HY000] [2002] Connection refused" atau "Access denied"
+   Penyebab : Service MySQL belum berjalan atau konfigurasi DB di .env salah.
+   Solusi   :
+   - Pastikan MySQL Server sudah aktif.
+   - Pastikan database cargotrace_db sudah dibuat.
+   - Periksa kembali DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, dan
+     DB_PASSWORD pada file .env.
+   - Jalankan perintah: php artisan config:clear
+
+2. Error: "No application encryption key has been specified"
+   Penyebab : APP_KEY di file .env masih kosong.
+   Solusi   : Jalankan perintah: php artisan key:generate
+
+3. Error: "Vite manifest not found at: public/build/manifest.json"
+   Penyebab : Asset frontend belum di-build.
+   Solusi   : Jalankan "npm install" lalu "npm run build".
+
+4. Error: "SQLSTATE[42S02]: Base table or view not found: ... sessions"
+   Penyebab : SESSION_DRIVER=database aktif di .env, namun migration belum
+              dijalankan.
+   Solusi   : Jalankan perintah: php artisan migrate
+
+5. Tampilan CSS/Bahasa atau konfigurasi .env tidak langsung berubah
+   Penyebab : Cache konfigurasi atau view Laravel masih menyimpan versi lama.
+   Solusi   : Jalankan perintah: php artisan optimize:clear
+
+6. Error saat menjalankan "composer install" (versi PHP / ekstensi kurang)
+   Penyebab : Versi PHP di bawah 8.2 atau ada ekstensi PHP yang belum aktif.
+   Solusi   : Gunakan PHP 8.3 dan aktifkan ekstensi pdo_mysql, mbstring,
+              openssl, fileinfo, curl, dan xml pada file php.ini, lalu ulangi
+              perintah "composer install".
+
+================================================================================
+                          AKHIR DOKUMEN MANUAL INSTALASI
+================================================================================

@@ -83,11 +83,11 @@
                     @if($shipment->is_delayed)
                         <span class="inline-flex items-center px-2.5 py-1 bg-red-100 text-red-700 font-bold text-xs rounded-full border border-red-200">
                             <span class="w-2 h-2 rounded-full bg-red-600 mr-1.5 animate-pulse"></span>
-                            DELAYED (+{{ $shipment->delay_hours }}h • {{ strtoupper($shipment->delay_severity ?? 'MEDIUM') }})
+                            {{ __('DELAYED') }} (+{{ $shipment->delay_hours }}h • {{ strtoupper(__($shipment->delay_severity ?? 'MEDIUM')) }})
                         </span>
                     @endif
                     <span class="px-2.5 py-1 bg-slate-100 text-slate-600 font-semibold text-xs rounded-lg uppercase tracking-wider">
-                        {{ $shipment->transport_mode }} Freight
+                        {{ __($shipment->transport_mode) }} {{ __('Freight') }}
                     </span>
                 </div>
 
@@ -95,9 +95,9 @@
                 <div class="flex flex-wrap items-center text-xs text-slate-500 gap-y-1 gap-x-4">
                     <span class="font-bold text-slate-800 text-sm">📦 {{ $shipment->cargo_type }}</span>
                     <span>•</span>
-                    <span>Ref: <strong class="text-slate-800">{{ $shipment->reference_number ?? 'Direct Booking' }}</strong></span>
+                    <span>{{ __('Ref:') }} <strong class="text-slate-800">{{ $shipment->reference_number ?? __('Direct Booking') }}</strong></span>
                     <span>•</span>
-                    <span>Registered: <strong class="text-slate-700">{{ $shipment->created_at->format('M d, Y - H:i') }}</strong></span>
+                    <span>{{ __('Registered:') }} <strong class="text-slate-700">{{ $shipment->created_at->format('M d, Y - H:i') }}</strong></span>
                 </div>
             </div>
 
@@ -283,14 +283,14 @@
         {{-- Shipper & Consignee Parties --}}
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4 text-xs">
             <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide border-b border-slate-100 pb-2">
-                Supply Chain Parties
+                {{ __('Supply Chain Parties') }}
             </h3>
 
             {{-- Sender --}}
             <div class="space-y-1">
-                <span class="text-[10px] uppercase font-bold text-slate-400 block">Shipper / Exporter</span>
+                <span class="text-[10px] uppercase font-bold text-slate-400 block">{{ __('Shipper / Exporter') }}</span>
                 <span class="font-extrabold text-slate-900 text-sm">{{ $shipment->sender_name }}</span>
-                <p class="text-slate-500 text-[11px] leading-relaxed">{{ $shipment->sender_address ?? 'Port of Origin Area' }}</p>
+                <p class="text-slate-500 text-[11px] leading-relaxed">{{ $shipment->sender_address ?? __('Port of Origin Area') }}</p>
                 @if($shipment->sender_phone)
                     <p class="text-slate-400 text-[10px]">📞 {{ $shipment->sender_phone }}</p>
                 @endif
@@ -298,9 +298,9 @@
 
             {{-- Receiver --}}
             <div class="pt-3 border-t border-slate-100 space-y-1">
-                <span class="text-[10px] uppercase font-bold text-slate-400 block">Consignee / Importer</span>
+                <span class="text-[10px] uppercase font-bold text-slate-400 block">{{ __('Consignee / Importer') }}</span>
                 <span class="font-extrabold text-slate-900 text-sm">{{ $shipment->receiver_name }}</span>
-                <p class="text-slate-500 text-[11px] leading-relaxed">{{ $shipment->receiver_address ?? 'Consignee Delivery Yard' }}</p>
+                <p class="text-slate-500 text-[11px] leading-relaxed">{{ $shipment->receiver_address ?? __('Consignee Delivery Yard') }}</p>
                 @if($shipment->receiver_phone)
                     <p class="text-slate-400 text-[10px]">📞 {{ $shipment->receiver_phone }}</p>
                 @endif
@@ -308,40 +308,40 @@
 
             {{-- Client Account --}}
             <div class="pt-3 border-t border-slate-100">
-                <span class="text-[10px] uppercase font-bold text-slate-400 block">Managed Client Account</span>
-                <span class="font-bold text-slate-900">{{ $shipment->customer->name ?? 'Walk-in Commercial Customer' }}</span>
-                <p class="text-slate-400 text-[11px]">{{ $shipment->customer->company ?? 'Commercial Freight' }}</p>
+                <span class="text-[10px] uppercase font-bold text-slate-400 block">{{ __('Managed Client Account') }}</span>
+                <span class="font-bold text-slate-900">{{ $shipment->customer->name ?? __('Walk-in Commercial Customer') }}</span>
+                <p class="text-slate-400 text-[11px]">{{ $shipment->customer->company ?? __('Commercial Freight') }}</p>
             </div>
         </div>
 
         {{-- Cargo Manifest Specifications --}}
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4 text-xs">
             <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide border-b border-slate-100 pb-2">
-                Cargo Manifest Specifications
+                {{ __('Cargo Manifest Specifications') }}
             </h3>
 
             <div class="grid grid-cols-2 gap-3">
                 <div class="p-3 bg-slate-50 rounded-xl">
-                    <span class="text-[10px] text-slate-400 uppercase font-bold block">Declared Cargo</span>
+                    <span class="text-[10px] text-slate-400 uppercase font-bold block">{{ __('Declared Cargo') }}</span>
                     <span class="font-extrabold text-slate-900">{{ $shipment->cargo_type }}</span>
                 </div>
                 <div class="p-3 bg-slate-50 rounded-xl">
-                    <span class="text-[10px] text-slate-400 uppercase font-bold block">Gross Weight</span>
+                    <span class="text-[10px] text-slate-400 uppercase font-bold block">{{ __('Gross Weight') }}</span>
                     <span class="font-extrabold text-slate-900">{{ number_format($shipment->weight_kg, 2) }} kg</span>
                 </div>
                 <div class="p-3 bg-slate-50 rounded-xl">
-                    <span class="text-[10px] text-slate-400 uppercase font-bold block">Cargo Volume</span>
+                    <span class="text-[10px] text-slate-400 uppercase font-bold block">{{ __('Cargo Volume') }}</span>
                     <span class="font-extrabold text-slate-900">{{ $shipment->volume_cbm ?? '—' }} CBM</span>
                 </div>
                 <div class="p-3 bg-slate-50 rounded-xl">
-                    <span class="text-[10px] text-slate-400 uppercase font-bold block">Package Quantity</span>
-                    <span class="font-extrabold text-slate-900">{{ $shipment->quantity }} Units</span>
+                    <span class="text-[10px] text-slate-400 uppercase font-bold block">{{ __('Package Quantity') }}</span>
+                    <span class="font-extrabold text-slate-900">{{ $shipment->quantity }} {{ __('Units') }}</span>
                 </div>
             </div>
 
             @if($shipment->cargo_description)
             <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Manifest Notes</span>
+                <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">{{ __('Manifest Notes') }}</span>
                 <p class="text-slate-600 text-[11px] leading-relaxed">{{ $shipment->cargo_description }}</p>
             </div>
             @endif
@@ -349,7 +349,7 @@
             {{-- Line Items --}}
             @if($shipment->items->count() > 0)
             <div class="space-y-1.5 pt-2 border-t border-slate-100">
-                <span class="text-[10px] uppercase font-bold text-slate-400 block">Itemized Manifest Details</span>
+                <span class="text-[10px] uppercase font-bold text-slate-400 block">{{ __('Itemized Manifest Details') }}</span>
                 @foreach($shipment->items as $item)
                 <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 text-[11px]">
                     <span class="font-semibold text-slate-800">{{ $item->item_name }}</span>
@@ -365,38 +365,38 @@
         {{-- ══════════════════════════════════════════════════════════════════ --}}
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4 text-xs">
             <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide border-b border-slate-100 pb-2">
-                Delivery & Exception Intelligence
+                {{ __('Delivery & Exception Intelligence') }}
             </h3>
 
             {{-- ETA vs Actual Delivery --}}
             <div class="space-y-2.5">
                 <div class="flex items-center justify-between">
-                    <span class="text-slate-400 font-semibold">Estimated Arrival (ETA):</span>
+                    <span class="text-slate-400 font-semibold">{{ __('Estimated Arrival (ETA):') }}</span>
                     <span class="font-bold text-blue-600 font-mono">{{ $shipment->estimated_delivery?->format('M d, Y - H:i') ?? 'TBD' }}</span>
                 </div>
                 <div class="flex items-center justify-between">
-                    <span class="text-slate-400 font-semibold">Actual Delivery:</span>
+                    <span class="text-slate-400 font-semibold">{{ __('Actual Delivery:') }}</span>
                     @if($shipment->actual_delivery)
                         <span class="font-bold text-emerald-600 font-mono">{{ $shipment->actual_delivery->format('M d, Y - H:i') }}</span>
                     @else
-                        <span class="text-slate-400 italic">Pending Arrival</span>
+                        <span class="text-slate-400 italic">{{ __('Pending Arrival') }}</span>
                     @endif
                 </div>
                 <div class="flex items-center justify-between">
-                    <span class="text-slate-400 font-semibold">Delay Duration:</span>
+                    <span class="text-slate-400 font-semibold">{{ __('Delay Duration:') }}</span>
                     @if($shipment->is_delayed)
                         <span class="px-2 py-0.5 rounded bg-red-100 text-red-700 font-bold font-mono">
-                            +{{ $shipment->delay_hours }} Hours
+                            +{{ $shipment->delay_hours }} {{ __('Hours') }}
                         </span>
                     @else
                         <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold">
-                            On Schedule (0h)
+                            {{ __('On Schedule (0h)') }}
                         </span>
                     @endif
                 </div>
                 @if($shipment->is_delayed && $shipment->delay_reason)
                 <div class="p-3 bg-red-50 rounded-xl border border-red-200 text-red-700">
-                    <span class="font-bold block text-[11px]">Delay Assessment Reason:</span>
+                    <span class="font-bold block text-[11px]">{{ __('Delay Assessment Reason:') }}</span>
                     <p class="text-[11px] mt-0.5 leading-relaxed">{{ $shipment->delay_reason }}</p>
                 </div>
                 @endif
@@ -405,9 +405,9 @@
             {{-- Exception Incidents --}}
             <div class="pt-3 border-t border-slate-100 space-y-2">
                 <div class="flex items-center justify-between">
-                    <span class="text-[10px] uppercase font-bold text-slate-400">Exception Incidents</span>
+                    <span class="text-[10px] uppercase font-bold text-slate-400">{{ __('Exception Incidents') }}</span>
                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-full {{ $shipment->exceptions->count() > 0 ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-500' }}">
-                        {{ $shipment->exceptions->count() }} Recorded
+                        {{ $shipment->exceptions->count() }} {{ __('Recorded') }}
                     </span>
                 </div>
 
@@ -416,19 +416,74 @@
                     <div class="flex items-center justify-between">
                         <span class="font-bold text-amber-900 uppercase text-[10px]">{{ str_replace('_', ' ', $exc->type) }}</span>
                         <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase {{ $exc->severity === 'high' ? 'bg-red-200 text-red-800' : 'bg-amber-200 text-amber-800' }}">
-                            {{ $exc->severity }}
+                            {{ $exc->severity_label }}
                         </span>
                     </div>
                     <p class="text-amber-800 text-[11px] leading-relaxed">{{ $exc->description }}</p>
-                    <div class="text-[9px] text-amber-600 font-mono">Status: <strong>{{ strtoupper($exc->status) }}</strong> • Reported {{ $exc->reported_at?->format('M d, H:i') }}</div>
+                    <div class="text-[9px] text-amber-600 font-mono">{{ __('Status') }}: <strong>{{ $exc->status_label }}</strong> • {{ __('Reported') }} {{ $exc->reported_at?->format('M d, H:i') }}</div>
                 </div>
                 @empty
-                <p class="text-slate-400 italic text-[11px] py-2">No active or historical exceptions recorded for this shipment.</p>
+                <p class="text-slate-400 italic text-[11px] py-2">{{ __('No active or historical exceptions recorded for this shipment.') }}</p>
                 @endforelse
             </div>
 
         </div>
 
+    </div>
+
+    {{-- ══════════════════════════════════════════════════════════════════════ --}}
+    {{-- 4B. LIVE PORT / HUB WEATHER INTELLIGENCE (OPEN-METEO API)            --}}
+    {{-- ══════════════════════════════════════════════════════════════════════ --}}
+    @php
+        $weatherHubs = [
+            ['title' => __('Origin Hub Weather'), 'hub' => $shipment->origin, 'weather' => $originWeather ?? null],
+            ['title' => __('Destination Hub Weather'), 'hub' => $shipment->destination, 'weather' => $destinationWeather ?? null],
+        ];
+    @endphp
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-2.5 gap-1">
+            <div>
+                <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide">{{ __('Live Hub Weather Conditions') }}</h3>
+                <p class="text-[11px] text-slate-500">{{ __('Real-time meteorological telemetry at origin and destination hubs') }}</p>
+            </div>
+            <span class="text-[10px] font-semibold text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full w-fit">
+                Open-Meteo API
+            </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            @foreach($weatherHubs as $item)
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-4">
+                <div class="space-y-1 min-w-0">
+                    <span class="text-[10px] uppercase font-bold text-slate-400 block">{{ $item['title'] }}</span>
+                    <div class="font-extrabold text-slate-900 truncate">
+                        {{ $item['hub']->city ?? '—' }}, {{ $item['hub']->country ?? '' }}
+                    </div>
+                    <p class="text-[11px] text-slate-500 truncate">{{ $item['hub']->name ?? '' }}</p>
+                </div>
+
+                @if($item['weather'])
+                <div class="text-right flex-shrink-0">
+                    <div class="flex items-center justify-end space-x-1.5">
+                        <span class="text-xl leading-none">{{ $item['weather']['icon'] }}</span>
+                        <span class="text-lg font-black text-slate-900 font-mono">{{ $item['weather']['temperature'] }}°C</span>
+                    </div>
+                    <div class="text-[11px] font-bold text-sky-700">{{ __($item['weather']['condition']) }}</div>
+                    <div class="text-[10px] text-slate-400 font-mono">
+                        {{ __('Wind') }}: {{ $item['weather']['wind_speed'] ?? '—' }} km/h
+                        @if(!is_null($item['weather']['humidity']))
+                            • RH {{ $item['weather']['humidity'] }}%
+                        @endif
+                    </div>
+                </div>
+                @else
+                <div class="text-right flex-shrink-0">
+                    <span class="text-[11px] text-slate-400 italic">{{ __('Weather data unavailable') }}</span>
+                </div>
+                @endif
+            </div>
+            @endforeach
+        </div>
     </div>
 
     {{-- ══════════════════════════════════════════════════════════════════════ --}}
@@ -500,7 +555,7 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                         <span class="font-extrabold text-slate-900 text-sm flex items-center space-x-2">
                             <span>{{ $event->title }}</span>
-                            <span class="badge badge-{{ $event->status }} text-[10px] px-2 py-0.5">{{ ucwords(str_replace('_', ' ', $event->status)) }}</span>
+                            <span class="badge badge-{{ $event->status }} text-[10px] px-2 py-0.5">{{ __(ucwords(str_replace('_', ' ', $event->status))) }}</span>
                         </span>
                         <span class="text-[11px] text-slate-400 font-mono">{{ $event->event_time->format('M d, Y - H:i') }} UTC</span>
                     </div>
@@ -544,11 +599,11 @@
             </div>
             <div>
                 <label class="block font-bold text-slate-700 mb-1">{{ __('Event Checkpoint Title') }} *</label>
-                <input type="text" name="title" required placeholder="e.g. Departed Singapore Transshipment Hub" class="form-input text-xs">
+                <input type="text" name="title" required placeholder="{{ __('e.g. Departed Singapore Transshipment Hub') }}" class="form-input text-xs">
             </div>
             <div>
                 <label class="block font-bold text-slate-700 mb-1">{{ __('Location Facility Name') }} *</label>
-                <input type="text" name="location_name" required placeholder="e.g. Port of Singapore Terminal 3" class="form-input text-xs">
+                <input type="text" name="location_name" required placeholder="{{ __('e.g. Port of Singapore Terminal 3') }}" class="form-input text-xs">
             </div>
             <div class="grid grid-cols-2 gap-2">
                 <div>

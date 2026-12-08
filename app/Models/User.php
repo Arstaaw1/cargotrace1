@@ -80,10 +80,10 @@ class User extends Authenticatable
     public function getRoleLabelAttribute(): string
     {
         return match ($this->role) {
-            self::ROLE_ADMIN    => 'Administrator',
-            self::ROLE_OPERATOR => 'Logistics Operator',
-            self::ROLE_CUSTOMER => 'Customer',
-            default             => 'Unknown',
+            self::ROLE_ADMIN    => __('System Administrator'),
+            self::ROLE_OPERATOR => __('Logistics Operator'),
+            self::ROLE_CUSTOMER => __('Customer'),
+            default             => __('Unknown'),
         };
     }
 

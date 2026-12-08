@@ -113,15 +113,15 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="p-3.5 bg-slate-50 rounded-xl space-y-2 border border-slate-100">
                     <span class="font-bold text-slate-900 block text-xs">{{ __('Shipper / Sender Details') }}</span>
-                    <input type="text" name="sender_name" value="{{ old('sender_name') }}" required placeholder="Sender Full Name *" class="form-input text-xs">
-                    <input type="text" name="sender_phone" value="{{ old('sender_phone') }}" placeholder="Sender Phone (+62...)" class="form-input text-xs">
-                    <input type="text" name="sender_address" value="{{ old('sender_address') }}" placeholder="Sender Full Address" class="form-input text-xs">
+                    <input type="text" name="sender_name" value="{{ old('sender_name') }}" required placeholder="{{ __('Sender Full Name *') }}" class="form-input text-xs">
+                    <input type="text" name="sender_phone" value="{{ old('sender_phone') }}" placeholder="{{ __('Sender Phone (+62...)') }}" class="form-input text-xs">
+                    <input type="text" name="sender_address" value="{{ old('sender_address') }}" placeholder="{{ __('Sender Full Address') }}" class="form-input text-xs">
                 </div>
                 <div class="p-3.5 bg-slate-50 rounded-xl space-y-2 border border-slate-100">
-                    <span class="font-bold text-slate-900 block text-xs">Consignee / Receiver Details</span>
-                    <input type="text" name="receiver_name" value="{{ old('receiver_name') }}" required placeholder="Receiver Full Name *" class="form-input text-xs">
-                    <input type="text" name="receiver_phone" value="{{ old('receiver_phone') }}" placeholder="Receiver Phone (+62...)" class="form-input text-xs">
-                    <input type="text" name="receiver_address" value="{{ old('receiver_address') }}" placeholder="Receiver Full Address" class="form-input text-xs">
+                    <span class="font-bold text-slate-900 block text-xs">{{ __('Consignee / Receiver Details') }}</span>
+                    <input type="text" name="receiver_name" value="{{ old('receiver_name') }}" required placeholder="{{ __('Receiver Full Name *') }}" class="form-input text-xs">
+                    <input type="text" name="receiver_phone" value="{{ old('receiver_phone') }}" placeholder="{{ __('Receiver Phone (+62...)') }}" class="form-input text-xs">
+                    <input type="text" name="receiver_address" value="{{ old('receiver_address') }}" placeholder="{{ __('Receiver Full Address') }}" class="form-input text-xs">
                 </div>
             </div>
         </div>
